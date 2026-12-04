@@ -6,6 +6,7 @@ webr:
     - dplyr
 pyodide:
   packages:
+    - perfinpy
     - pandas
 ---
 
@@ -201,10 +202,8 @@ Then add the two rows: `=C5 + C6`. The answer is 30.
 ```{pyodide}
 #| exercise: pct_2_py
 #| setup: true
+from perfinpy import percent_of_income
 import pandas as pd
-def percent_of_income(expense, income):
-    return (expense / income) * 100
-
 budget = pd.DataFrame({
     "category": ["Rent", "Groceries", "Transport", "Investments",
                  "Savings", "Fun Money", "Other"],
@@ -311,10 +310,8 @@ Set `B2` to 1800 and `B7` to `=700 - (B2 - 1500)`, which is 400. `C7` then shows
 ```{pyodide}
 #| exercise: pct_3_py
 #| setup: true
+from perfinpy import percent_of_income
 import pandas as pd
-def percent_of_income(expense, income):
-    return (expense / income) * 100
-
 budget = pd.DataFrame({
     "category": ["Rent", "Groceries", "Transport", "Investments",
                  "Savings", "Fun Money", "Other"],
@@ -672,11 +669,8 @@ Then `=SUM(D2:D4)` returns \$9,816.88.
 ```{pyodide}
 #| exercise: annual_3_py
 #| setup: true
+from perfinpy import to_annual
 import pandas as pd
-def to_annual(amount, period="daily"):
-    factors = {"daily": 365, "weekly": 52, "monthly": 12}
-    return amount * factors[period]
-
 habits = pd.DataFrame({
     "habit": ["Coffee", "Groceries", "Streaming"],
     "amount": [5, 150, 15.99],
@@ -901,8 +895,7 @@ The same `=A2*(1+B2)^C2` now returns \$108,048.56. Even the cautious rate makes 
 ```{pyodide}
 #| exercise: opp_2_py
 #| setup: true
-def opportunity_cost(amount, rate, years):
-    return amount * (1 + rate) ** years
+from perfinpy import opportunity_cost
 ```
 
 ```{pyodide}
@@ -994,8 +987,7 @@ Then `=MATCH(TRUE, B5:B24>=50000, 0)` returns 11. You can also solve it directly
 ```{pyodide}
 #| exercise: opp_3_py
 #| setup: true
-def opportunity_cost(amount, rate, years):
-    return amount * (1 + rate) ** years
+from perfinpy import opportunity_cost
 ```
 
 ```{pyodide}
@@ -1217,9 +1209,8 @@ This returns 28. If you plan to sell the house sooner than that, the refinance d
 ```{pyodide}
 #| exercise: be_2_py
 #| setup: true
+from perfinpy import months_to_break_even
 import math
-def months_to_break_even(upfront_cost, monthly_savings):
-    return upfront_cost / monthly_savings
 ```
 
 ```{pyodide}

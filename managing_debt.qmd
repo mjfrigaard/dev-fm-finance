@@ -6,6 +6,8 @@ webr:
     - dplyr
 pyodide:
   packages:
+    - perfinpy
+    - perfinpy
     - pandas
 ---
 
@@ -184,8 +186,7 @@ The same formula returns 0.2682, or 26.8%. Monthly compounding costs a little le
 ```{pyodide}
 #| exercise: apy_2_py
 #| setup: true
-def apr_to_apy(apr, periods_per_year=365):
-    return (1 + apr / periods_per_year) ** periods_per_year - 1
+from perfinpy import apr_to_apy
 ```
 
 ```{pyodide}
@@ -275,8 +276,7 @@ This returns \$462.74 a year.
 ```{pyodide}
 #| exercise: apy_3_py
 #| setup: true
-def apr_to_apy(apr, periods_per_year=365):
-    return (1 + apr / periods_per_year) ** periods_per_year - 1
+from perfinpy import apr_to_apy
 ```
 
 ```{pyodide}
@@ -494,10 +494,8 @@ This returns about \$1,750, down from about \$8,700 at \$100 a month.
 ```{pyodide}
 #| exercise: minpay_2_py
 #| setup: true
+from perfinpy import months_to_payoff
 import math
-def months_to_payoff(balance, monthly_payment, apr):
-    r = apr / 12
-    return -math.log(1 - r * balance / monthly_payment) / math.log(1 + r)
 ```
 
 ```{pyodide}
@@ -811,8 +809,7 @@ The 4-year loan's interest is \$4,512, so it saves \$2,352.
 ```{pyodide}
 #| exercise: interest_2_py
 #| setup: true
-def total_interest(monthly_payment, n_months, principal):
-    return (monthly_payment * n_months) - principal
+from perfinpy import total_interest
 ```
 
 ```{pyodide}
@@ -910,8 +907,7 @@ The payment is \$594.04 and the interest is \$5,642.16.
 ```{pyodide}
 #| exercise: interest_3_py
 #| setup: true
-def total_interest(monthly_payment, n_months, principal):
-    return (monthly_payment * n_months) - principal
+from perfinpy import total_interest
 ```
 
 ```{pyodide}
@@ -1140,10 +1136,7 @@ This returns \$510.97 a month.
 ```{pyodide}
 #| exercise: student_2_py
 #| setup: true
-def monthly_standard_payment(principal, annual_rate=0.065, years=10):
-    r = annual_rate / 12
-    n = years * 12
-    return principal * (r * (1 + r) ** n) / ((1 + r) ** n - 1)
+from perfinpy import monthly_standard_payment
 ```
 
 ```{pyodide}
@@ -1235,10 +1228,7 @@ This returns 0.136, about 14% of gross pay.
 ```{pyodide}
 #| exercise: student_3_py
 #| setup: true
-def monthly_standard_payment(principal, annual_rate=0.065, years=10):
-    r = annual_rate / 12
-    n = years * 12
-    return principal * (r * (1 + r) ** n) / ((1 + r) ** n - 1)
+from perfinpy import monthly_standard_payment
 ```
 
 ```{pyodide}
@@ -1311,7 +1301,7 @@ Federal IDR plans protect part of your income and charge a percentage of the res
 
 **Formula:** Monthly payment = (AGI − threshold × Federal Poverty Guideline) × payment rate ÷ 12
 
-Example (IBR): (\$50,000 − 1.5 × \$15,650) × 10% ÷ 12 = about \$221 a month. For IBR loans from before July 2014 (15% rate), it is about \$332.
+Example (IBR): (\$50,000 − 1.5 × \$15,960) × 10% ÷ 12 = about \$217 a month. For IBR loans from before July 2014 (15% rate), it is about \$326.
 
 ```{r}
 #| label: idr-bar-model
@@ -1319,9 +1309,9 @@ Example (IBR): (\$50,000 − 1.5 × \$15,650) × 10% ÷ 12 = about \$221 a month
 #| fig-cap: "$50,000 AGI under IBR: protected income, discretionary income, and the yearly payment"
 #| fig-asp: 0.42
 library(ggplot2)
-protected <- 15650 * 1.5
+protected <- 15960 * 1.5
 disc <- 50000 - protected
-parts <- c("Protected (1.5 × $15,650 = $23,475)",
+parts <- c("Protected (1.5 × $15,960 = $23,940)",
            "Payment (10% of discretionary = $2,653/yr)",
            "Rest of discretionary ($23,873)")
 df_idr <- data.frame(
@@ -1344,7 +1334,7 @@ If your AGI is below the protected amount, the payment is \$0. Each extra \$1,00
 
 ### Level 1: Guided
 
-Fill in the blanks to finish `idr_monthly_payment()` for IBR, then find the payment on a \$50,000 AGI. Discretionary income is AGI minus 1.5 × the \$15,650 poverty guideline.
+Fill in the blanks to finish `idr_monthly_payment()` for IBR, then find the payment on a \$50,000 AGI. Discretionary income is AGI minus 1.5 × the \$15,960 poverty guideline.
 
 ::: panel-tabset
 
@@ -1356,17 +1346,17 @@ Put the AGI in `A2` (50000). Find the monthly IBR payment in `B2`.
 ## Solution
 
 ```swift
-=ROUND(MAX(0, A2 - 1.5*15650) * 10% / 12, 2)
+=ROUND(MAX(0, A2 - 1.5*15960) * 10% / 12, 2)
 ```
 
-This returns \$221.04.
+This returns \$217.17.
 :::
 
 #### Python
 
 ```{pyodide}
 #| exercise: idr_1_py
-def idr_monthly_payment(agi, poverty_guideline=15650, threshold_pct=1.5, payment_rate=0.10):
+def idr_monthly_payment(agi, poverty_guideline=15960, threshold_pct=1.5, payment_rate=0.10):
     discretionary = max(0, agi - poverty_guideline * ______)
     return round((discretionary * ______) / 12, 2)
 
@@ -1379,7 +1369,7 @@ Use the threshold to scale the poverty guideline, then apply the payment rate.
 
 ::: {.solution exercise="idr_1_py"}
 ```python
-def idr_monthly_payment(agi, poverty_guideline=15650, threshold_pct=1.5, payment_rate=0.10):
+def idr_monthly_payment(agi, poverty_guideline=15960, threshold_pct=1.5, payment_rate=0.10):
     discretionary = max(0, agi - poverty_guideline * threshold_pct)
     return round((discretionary * payment_rate) / 12, 2)
 
@@ -1390,8 +1380,8 @@ idr_monthly_payment(50000)
 ```{pyodide}
 #| exercise: idr_1_py
 #| check: true
-if result is not None and abs(result - 221.04) < 0.005:
-    feedback = {"correct": True, "message": "Right: about $221 a month."}
+if result is not None and abs(result - 217.17) < 0.005:
+    feedback = {"correct": True, "message": "Right: about $217 a month."}
 else:
     feedback = {"correct": False, "message": "Not quite. Use threshold_pct, then payment_rate."}
 feedback
@@ -1401,7 +1391,7 @@ feedback
 
 ```{webr}
 #| exercise: idr_1_r
-idr_monthly_payment <- function(agi, poverty_guideline = 15650,
+idr_monthly_payment <- function(agi, poverty_guideline = 15960,
                                 threshold_pct = 1.5, payment_rate = 0.10) {
   discretionary <- max(0, agi - poverty_guideline * ______)
   round((discretionary * ______) / 12, 2)
@@ -1415,7 +1405,7 @@ Use the threshold to scale the poverty guideline, then apply the payment rate.
 
 ::: {.solution exercise="idr_1_r"}
 ```r
-idr_monthly_payment <- function(agi, poverty_guideline = 15650,
+idr_monthly_payment <- function(agi, poverty_guideline = 15960,
                                 threshold_pct = 1.5, payment_rate = 0.10) {
   discretionary <- max(0, agi - poverty_guideline * threshold_pct)
   round((discretionary * payment_rate) / 12, 2)
@@ -1427,8 +1417,8 @@ idr_monthly_payment(50000)
 ```{webr}
 #| exercise: idr_1_r
 #| check: true
-if (isTRUE(abs(as.numeric(.result) - 221.04) < 0.005)) {
-  list(correct = TRUE, message = "Right: about $221 a month.")
+if (isTRUE(abs(as.numeric(.result) - 217.17) < 0.005)) {
+  list(correct = TRUE, message = "Right: about $217 a month.")
 } else {
   list(correct = FALSE, message = "Not quite. Use threshold_pct, then payment_rate.")
 }
@@ -1450,10 +1440,10 @@ Change 10% to 15% in the formula.
 ## Solution
 
 ```swift
-=ROUND(MAX(0, A2 - 1.5*15650) * 15% / 12, 2)
+=ROUND(MAX(0, A2 - 1.5*15960) * 15% / 12, 2)
 ```
 
-This returns \$331.56.
+This returns \$325.75.
 :::
 
 #### Python
@@ -1461,9 +1451,7 @@ This returns \$331.56.
 ```{pyodide}
 #| exercise: idr_2_py
 #| setup: true
-def idr_monthly_payment(agi, poverty_guideline=15650, threshold_pct=1.5, payment_rate=0.10):
-    discretionary = max(0, agi - poverty_guideline * threshold_pct)
-    return round((discretionary * payment_rate) / 12, 2)
+from perfinpy import idr_monthly_payment
 ```
 
 ```{pyodide}
@@ -1484,8 +1472,8 @@ idr_monthly_payment(50000, payment_rate=0.15)
 ```{pyodide}
 #| exercise: idr_2_py
 #| check: true
-if result is not None and abs(result - 331.56) < 0.005:
-    feedback = {"correct": True, "message": "Right: about $332, half again as much."}
+if result is not None and abs(result - 325.75) < 0.005:
+    feedback = {"correct": True, "message": "Right: about $326, half again as much."}
 else:
     feedback = {"correct": False, "message": "Not quite. Change only the payment rate."}
 feedback
@@ -1496,7 +1484,7 @@ feedback
 ```{webr}
 #| exercise: idr_2_r
 #| setup: true
-idr_monthly_payment <- function(agi, poverty_guideline = 15650,
+idr_monthly_payment <- function(agi, poverty_guideline = 15960,
                                 threshold_pct = 1.5, payment_rate = 0.10) {
   discretionary <- max(0, agi - poverty_guideline * threshold_pct)
   round((discretionary * payment_rate) / 12, 2)
@@ -1521,8 +1509,8 @@ idr_monthly_payment(50000, payment_rate = 0.15)
 ```{webr}
 #| exercise: idr_2_r
 #| check: true
-if (isTRUE(abs(as.numeric(.result) - 331.56) < 0.005)) {
-  list(correct = TRUE, message = "Right: about $332, half again as much.")
+if (isTRUE(abs(as.numeric(.result) - 325.75) < 0.005)) {
+  list(correct = TRUE, message = "Right: about $326, half again as much.")
 } else {
   list(correct = FALSE, message = "Not quite. Change only the payment rate.")
 }
@@ -1543,7 +1531,7 @@ Put the incomes in `A2:A4` and fill the formula down.
 ::: {.callout-note collapse="true"}
 ## Solution
 
-The same formula in `B2`, filled down, returns \$0.00, \$96.04, and \$221.04. Below \$23,475 the payment is \$0.
+The same formula in `B2`, filled down, returns \$0.00, \$92.17, and \$217.17. Below \$23,940 the payment is \$0.
 :::
 
 #### Python
@@ -1551,9 +1539,7 @@ The same formula in `B2`, filled down, returns \$0.00, \$96.04, and \$221.04. Be
 ```{pyodide}
 #| exercise: idr_3_py
 #| setup: true
-def idr_monthly_payment(agi, poverty_guideline=15650, threshold_pct=1.5, payment_rate=0.10):
-    discretionary = max(0, agi - poverty_guideline * threshold_pct)
-    return round((discretionary * payment_rate) / 12, 2)
+from perfinpy import idr_monthly_payment
 ```
 
 ```{pyodide}
@@ -1576,8 +1562,8 @@ agis = [20000, 35000, 50000]
 ```{pyodide}
 #| exercise: idr_3_py
 #| check: true
-if result == [0, 96.04, 221.04]:
-    feedback = {"correct": True, "message": "Right: $0, $96.04, and $221.04. Low incomes owe nothing."}
+if result == [0, 92.17, 217.17]:
+    feedback = {"correct": True, "message": "Right: $0, $92.17, and $217.17. Low incomes owe nothing."}
 else:
     feedback = {"correct": False, "message": "Not quite. Return one payment for each of the three incomes."}
 feedback
@@ -1588,7 +1574,7 @@ feedback
 ```{webr}
 #| exercise: idr_3_r
 #| setup: true
-idr_monthly_payment <- function(agi, poverty_guideline = 15650,
+idr_monthly_payment <- function(agi, poverty_guideline = 15960,
                                 threshold_pct = 1.5, payment_rate = 0.10) {
   discretionary <- max(0, agi - poverty_guideline * threshold_pct)
   round((discretionary * payment_rate) / 12, 2)
@@ -1615,8 +1601,8 @@ sapply(agis, idr_monthly_payment)
 ```{webr}
 #| exercise: idr_3_r
 #| check: true
-if (isTRUE(all.equal(as.numeric(.result), c(0, 96.04, 221.04)))) {
-  list(correct = TRUE, message = "Right: $0, $96.04, and $221.04. Low incomes owe nothing.")
+if (isTRUE(all.equal(as.numeric(.result), c(0, 92.17, 217.17)))) {
+  list(correct = TRUE, message = "Right: $0, $92.17, and $217.17. Low incomes owe nothing.")
 } else {
   list(correct = FALSE, message = "Not quite. Return one payment for each of the three incomes.")
 }
@@ -1860,9 +1846,7 @@ The answer is 2 (40% and 45.7%).
 ```{pyodide}
 #| exercise: dti_3_py
 #| setup: true
-def dti_ratio(monthly_debt_payments, gross_monthly_income):
-    return (monthly_debt_payments / gross_monthly_income) * 100
-
+from perfinpy import dti_ratio
 import pandas as pd
 borrowers = pd.DataFrame({"debt_payments": [1000, 1750, 2500, 2800, 3200]})
 ```
@@ -2531,12 +2515,7 @@ The avalanche pays \$1,782.34 of interest over 25 months and the snowball \$2,12
 ```{pyodide}
 #| exercise: avalanche_3_py
 #| setup: true
-def order_avalanche(debts):
-    return sorted(debts, key=lambda d: d["apr"], reverse=True)
-
-def order_snowball(debts):
-    return sorted(debts, key=lambda d: d["balance"])
-
+from perfinpy import order_avalanche, order_snowball
 def payoff_sim(debts, budget, order_fn):
     d = order_fn(debts)
     bal = [x["balance"] for x in d]
@@ -2817,9 +2796,7 @@ This returns 20, even though Card B alone is at 90%.
 ```{pyodide}
 #| exercise: util_2_py
 #| setup: true
-def credit_utilization(balance, credit_limit):
-    return (balance / credit_limit) * 100
-
+from perfinpy import credit_utilization
 import pandas as pd
 cards = pd.DataFrame({
     "card": ["Card A", "Card B", "Card C"],
@@ -2925,9 +2902,7 @@ This returns 37.5, over the 30% line. Closing an unused card can hurt your score
 ```{pyodide}
 #| exercise: util_3_py
 #| setup: true
-def credit_utilization(balance, credit_limit):
-    return (balance / credit_limit) * 100
-
+from perfinpy import credit_utilization
 import pandas as pd
 cards = pd.DataFrame({
     "card": ["Card A", "Card B", "Card C"],

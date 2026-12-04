@@ -6,6 +6,7 @@ webr:
     - dplyr
 pyodide:
   packages:
+    - perfinpy
     - pandas
 ---
 
@@ -197,8 +198,7 @@ This returns \$760, versus \$1,000 for all stocks.
 ```{pyodide}
 #| exercise: mix_2_py
 #| setup: true
-def portfolio_return(stock_pct, stock_return, bond_return):
-    return stock_pct * stock_return + (1 - stock_pct) * bond_return
+from perfinpy import portfolio_return
 ```
 
 ```{pyodide}
@@ -290,8 +290,7 @@ The answer is 0.4 (a 40/60 portfolio lost 11.8%).
 ```{pyodide}
 #| exercise: mix_3_py
 #| setup: true
-def portfolio_return(stock_pct, stock_return, bond_return):
-    return stock_pct * stock_return + (1 - stock_pct) * bond_return
+from perfinpy import portfolio_return
 ```
 
 ```{pyodide}
@@ -509,8 +508,7 @@ The same formula returns -\$480: sell \$480 of stocks and buy bonds, selling hig
 ```{pyodide}
 #| exercise: rebal_2_py
 #| setup: true
-def rebalance_amount(target_pct, total, current_amount):
-    return target_pct * total - current_amount
+from perfinpy import rebalance_amount
 ```
 
 ```{pyodide}

@@ -6,6 +6,7 @@ webr:
     - dplyr
 pyodide:
   packages:
+    - perfinpy
     - pandas
 ---
 
@@ -182,8 +183,7 @@ The same formula returns \$2,500, every year, whether the fund does well or not.
 ```{pyodide}
 #| exercise: fee_2_py
 #| setup: true
-def yearly_fee(balance, expense_ratio):
-    return balance * expense_ratio
+from perfinpy import yearly_fee
 ```
 
 ```{pyodide}
@@ -273,9 +273,7 @@ This returns 0.00188, or 0.188%. The \$10,000 active fund causes most of it (\$1
 ```{pyodide}
 #| exercise: fee_3_py
 #| setup: true
-def yearly_fee(balance, expense_ratio):
-    return balance * expense_ratio
-
+from perfinpy import yearly_fee
 import pandas as pd
 portfolio = pd.DataFrame({
     "fund": ["Index", "Target date", "Active"],
@@ -521,10 +519,7 @@ This returns \$181,207.49.
 ```{pyodide}
 #| exercise: drag_2_py
 #| setup: true
-def future_value_after_fees(contribution, annual_return, expense_ratio, years):
-    rate = (annual_return - expense_ratio) / 12
-    periods = years * 12
-    return contribution * (((1 + rate) ** periods - 1) / rate)
+from perfinpy import future_value_after_fees
 ```
 
 ```{pyodide}
@@ -626,10 +621,7 @@ The answer is 0.50%, which loses 12% of the ending balance.
 ```{pyodide}
 #| exercise: drag_3_py
 #| setup: true
-def future_value_after_fees(contribution, annual_return, expense_ratio, years):
-    rate = (annual_return - expense_ratio) / 12
-    periods = years * 12
-    return contribution * (((1 + rate) ** periods - 1) / rate)
+from perfinpy import future_value_after_fees
 ```
 
 ```{pyodide}

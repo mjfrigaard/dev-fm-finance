@@ -6,6 +6,8 @@ webr:
     - dplyr
 pyodide:
   packages:
+    - perfinpy
+    - perfinpy
     - pandas
 ---
 
@@ -190,9 +192,7 @@ Essentials total \$3,500, so the target is \$21,000.
 ```{pyodide}
 #| exercise: target_2_py
 #| setup: true
-def emergency_fund_target(monthly_expenses, months=3):
-    return monthly_expenses * months
-
+from perfinpy import emergency_fund_target
 import pandas as pd
 essentials = pd.DataFrame({
     "category": ["Housing", "Groceries", "Utilities", "Transportation", "Health", "Minimum debt"],
@@ -308,9 +308,7 @@ The targets are \$10,000, \$21,000, and \$45,000.
 ```{pyodide}
 #| exercise: target_3_py
 #| setup: true
-def emergency_fund_target(monthly_expenses, months=3):
-    return monthly_expenses * months
-
+from perfinpy import emergency_fund_target
 import numpy as np
 import pandas as pd
 households = pd.DataFrame({
@@ -547,10 +545,8 @@ The same formula returns 12. Doubling the contribution halves the wait.
 ```{pyodide}
 #| exercise: months_2_py
 #| setup: true
+from perfinpy import months_to_ef_goal
 import math
-def months_to_ef_goal(target, current_balance, monthly_contribution):
-    remaining = max(0, target - current_balance)
-    return math.ceil(remaining / monthly_contribution)
 ```
 
 ```{pyodide}
@@ -643,10 +639,8 @@ The answer is \$700 (18 months; \$650 takes 19).
 ```{pyodide}
 #| exercise: months_3_py
 #| setup: true
+from perfinpy import months_to_ef_goal
 import math
-def months_to_ef_goal(target, current_balance, monthly_contribution):
-    remaining = max(0, target - current_balance)
-    return math.ceil(remaining / monthly_contribution)
 ```
 
 ```{pyodide}
@@ -865,10 +859,8 @@ The same formula returns \$500.
 ```{pyodide}
 #| exercise: contrib_2_py
 #| setup: true
+from perfinpy import monthly_contribution_needed
 import math
-def monthly_contribution_needed(target, current_balance, months):
-    remaining = max(0, target - current_balance)
-    return math.ceil(remaining / months)
 ```
 
 ```{pyodide}
@@ -1176,9 +1168,7 @@ This returns about \$641.76. The big bank pays about \$1.40.
 ```{pyodide}
 #| exercise: growth_2_py
 #| setup: true
-def ef_growth(balance, annual_rate, months):
-    monthly_rate = annual_rate / 12
-    return balance * (1 + monthly_rate) ** months
+from perfinpy import ef_growth
 ```
 
 ```{pyodide}
@@ -1279,9 +1269,7 @@ The answer is 6 months.
 ```{pyodide}
 #| exercise: growth_3_py
 #| setup: true
-def ef_growth(balance, annual_rate, months):
-    monthly_rate = annual_rate / 12
-    return balance * (1 + monthly_rate) ** months
+from perfinpy import ef_growth
 ```
 
 ```{pyodide}

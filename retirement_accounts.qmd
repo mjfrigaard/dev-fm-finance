@@ -6,6 +6,7 @@ webr:
     - dplyr
 pyodide:
   packages:
+    - perfinpy
     - pandas
 ---
 
@@ -187,8 +188,7 @@ The same formula returns \$675. Half the match is left on the table.
 ```{pyodide}
 #| exercise: match_2_py
 #| setup: true
-def employer_match(salary, contribution_pct, match_limit_pct, match_rate):
-    return salary * min(contribution_pct, match_limit_pct) * match_rate
+from perfinpy import employer_match
 ```
 
 ```{pyodide}
@@ -507,8 +507,7 @@ The same formula returns \$11,680.08, about \$1,500 less than the Roth.
 ```{pyodide}
 #| exercise: roth_2_py
 #| setup: true
-def after_tax_value(contribution, tax_rate, rate, years):
-    return contribution * (1 - tax_rate) * (1 + rate) ** years
+from perfinpy import after_tax_value
 ```
 
 ```{pyodide}
@@ -600,8 +599,7 @@ The winners are Traditional, tie, Roth, Roth.
 ```{pyodide}
 #| exercise: roth_3_py
 #| setup: true
-def after_tax_value(contribution, tax_rate, rate, years):
-    return contribution * (1 - tax_rate) * (1 + rate) ** years
+from perfinpy import after_tax_value
 ```
 
 ```{pyodide}

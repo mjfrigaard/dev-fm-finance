@@ -6,6 +6,7 @@ webr:
     - dplyr
 pyodide:
   packages:
+    - perfinpy
     - pandas
 ---
 
@@ -240,12 +241,7 @@ The tax is \$13,170, so `=B2/A2` returns 0.1317. Even with a 22% marginal rate, 
 ```{pyodide}
 #| exercise: bracket_2_py
 #| setup: true
-def income_tax(income, deduction=16100):
-    taxable = max(income - deduction, 0)
-    lower = [0, 12400, 50400, 105700, 201775, 256225, 640600]
-    upper = lower[1:] + [float("inf")]
-    rate = [0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37]
-    return sum(r * max(min(taxable, u) - l, 0) for r, l, u in zip(rate, lower, upper))
+from perfinpy import income_tax
 ```
 
 ```{pyodide}
@@ -335,12 +331,7 @@ Add back the deduction: `=50400 + 16100` is \$66,500. The first whole \$1,000 ab
 ```{pyodide}
 #| exercise: bracket_3_py
 #| setup: true
-def income_tax(income, deduction=16100):
-    taxable = max(income - deduction, 0)
-    lower = [0, 12400, 50400, 105700, 201775, 256225, 640600]
-    upper = lower[1:] + [float("inf")]
-    rate = [0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37]
-    return sum(r * max(min(taxable, u) - l, 0) for r, l, u in zip(rate, lower, upper))
+from perfinpy import income_tax
 ```
 
 ```{pyodide}
@@ -476,12 +467,7 @@ The tax rises from \$5,740 to \$6,130, so you keep \$1,610. Part of the raise is
 ```{pyodide}
 #| exercise: raise_1_py
 #| setup: true
-def income_tax(income, deduction=16100):
-    taxable = max(income - deduction, 0)
-    lower = [0, 12400, 50400, 105700, 201775, 256225, 640600]
-    upper = lower[1:] + [float("inf")]
-    rate = [0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37]
-    return sum(r * max(min(taxable, u) - l, 0) for r, l, u in zip(rate, lower, upper))
+from perfinpy import income_tax
 ```
 
 ```{pyodide}
@@ -583,15 +569,7 @@ The same formula returns \$1,560: the whole raise is taxed at 22%.
 ```{pyodide}
 #| exercise: raise_2_py
 #| setup: true
-def income_tax(income, deduction=16100):
-    taxable = max(income - deduction, 0)
-    lower = [0, 12400, 50400, 105700, 201775, 256225, 640600]
-    upper = lower[1:] + [float("inf")]
-    rate = [0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37]
-    return sum(r * max(min(taxable, u) - l, 0) for r, l, u in zip(rate, lower, upper))
-
-def raise_kept(old_income, raise_amount):
-    return raise_amount - (income_tax(old_income + raise_amount) - income_tax(old_income))
+from perfinpy import income_tax, raise_kept
 ```
 
 ```{pyodide}
@@ -684,15 +662,7 @@ With the tax formula in `B` and `C`, `D2` is `=2000 - (C2 - B2)`, filled down. T
 ```{pyodide}
 #| exercise: raise_3_py
 #| setup: true
-def income_tax(income, deduction=16100):
-    taxable = max(income - deduction, 0)
-    lower = [0, 12400, 50400, 105700, 201775, 256225, 640600]
-    upper = lower[1:] + [float("inf")]
-    rate = [0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37]
-    return sum(r * max(min(taxable, u) - l, 0) for r, l, u in zip(rate, lower, upper))
-
-def raise_kept(old_income, raise_amount):
-    return raise_amount - (income_tax(old_income + raise_amount) - income_tax(old_income))
+from perfinpy import income_tax, raise_kept
 ```
 
 ```{pyodide}

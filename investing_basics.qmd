@@ -6,6 +6,7 @@ webr:
     - dplyr
 pyodide:
   packages:
+    - perfinpy
     - pandas
 ---
 
@@ -188,8 +189,7 @@ The same formula returns \$149,744.58, about four doublings.
 ```{pyodide}
 #| exercise: fv_2_py
 #| setup: true
-def future_value(present_value, rate, years):
-    return present_value * (1 + rate) ** years
+from perfinpy import future_value
 ```
 
 ```{pyodide}
@@ -500,8 +500,7 @@ This returns \$702,421.20, for only \$60,000 more put in.
 ```{pyodide}
 #| exercise: series_2_py
 #| setup: true
-def future_value_series(contribution, rate, periods):
-    return contribution * (((1 + rate) ** periods - 1) / rate)
+from perfinpy import future_value_series
 ```
 
 ```{pyodide}
@@ -595,8 +594,7 @@ This returns \$2,519.37 a month, five times as much.
 ```{pyodide}
 #| exercise: series_3_py
 #| setup: true
-def future_value_series(contribution, rate, periods):
-    return contribution * (((1 + rate) ** periods - 1) / rate)
+from perfinpy import future_value_series
 ```
 
 ```{pyodide}
@@ -813,8 +811,7 @@ The same formula returns 0.0097, just under 1% a year of real growth.
 ```{pyodide}
 #| exercise: real_2_py
 #| setup: true
-def real_return(nominal, inflation):
-    return (1 + nominal) / (1 + inflation) - 1
+from perfinpy import real_return
 ```
 
 ```{pyodide}
@@ -904,8 +901,7 @@ This returns \$31,361.48. The statement will say \$76,123, but it only buys what
 ```{pyodide}
 #| exercise: real_3_py
 #| setup: true
-def real_return(nominal, inflation):
-    return (1 + nominal) / (1 + inflation) - 1
+from perfinpy import real_return
 ```
 
 ```{pyodide}

@@ -6,6 +6,7 @@ webr:
     - dplyr
 pyodide:
   packages:
+    - perfinpy
     - pandas
 ---
 
@@ -190,8 +191,7 @@ The same formula returns -\$22,000. A negative start is common, not a failure.
 ```{pyodide}
 #| exercise: nw_2_py
 #| setup: true
-def net_worth(assets, debts):
-    return sum(assets) - sum(debts)
+from perfinpy import net_worth
 ```
 
 ```{pyodide}
@@ -514,8 +514,7 @@ The same formula returns 0.7875. The \$8,000 now goes through a will or state la
 ```{pyodide}
 #| exercise: ben_2_py
 #| setup: true
-def beneficiary_share(with_beneficiary, without_beneficiary):
-    return sum(with_beneficiary) / (sum(with_beneficiary) + sum(without_beneficiary))
+from perfinpy import beneficiary_share
 ```
 
 ```{pyodide}

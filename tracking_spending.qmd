@@ -6,6 +6,7 @@ webr:
     - dplyr
 pyodide:
   packages:
+    - perfinpy
     - pandas
 ---
 
@@ -1070,11 +1071,8 @@ This returns \$95,182.47. The gym membership alone is \$45,330 of it.
 ```{pyodide}
 #| exercise: audit_2_py
 #| setup: true
+from perfinpy import subscription_opportunity_cost
 import pandas as pd
-def subscription_opportunity_cost(monthly_cost, years, rate=0.07):
-    annual_cost = monthly_cost * 12
-    return annual_cost * ((1 + rate) ** years - 1) / rate
-
 subs = pd.DataFrame({
     "Description": ["Netflix", "Spotify", "NYTimes Digital", "24 Hour Fitness"],
     "monthly": [15.99, 10.99, 17.00, 39.99]

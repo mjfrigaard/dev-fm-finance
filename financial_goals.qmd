@@ -6,6 +6,7 @@ webr:
     - dplyr
 pyodide:
   packages:
+    - perfinpy
     - pandas
 ---
 
@@ -199,11 +200,7 @@ This returns \$1,425.13.
 ```{pyodide}
 #| exercise: goal_2_py
 #| setup: true
-def monthly_for_goal(goal, annual_rate, months):
-    r = annual_rate / 12
-    if r == 0:
-        return goal / months
-    return goal * r / ((1 + r) ** months - 1)
+from perfinpy import monthly_for_goal
 ```
 
 ```{pyodide}
@@ -301,11 +298,7 @@ The answer is 6 years (\$184.68 a month).
 ```{pyodide}
 #| exercise: goal_3_py
 #| setup: true
-def monthly_for_goal(goal, annual_rate, months):
-    r = annual_rate / 12
-    if r == 0:
-        return goal / months
-    return goal * r / ((1 + r) ** months - 1)
+from perfinpy import monthly_for_goal
 ```
 
 ```{pyodide}
@@ -525,9 +518,8 @@ The same formula returns 10 months: twice as long, though everything is still do
 ```{pyodide}
 #| exercise: seq_2_py
 #| setup: true
+from perfinpy import months_to_fund
 import math
-def months_to_fund(goal, monthly):
-    return math.ceil(goal / monthly)
 ```
 
 ```{pyodide}
@@ -613,9 +605,8 @@ In `B2`: `=SUM($A$2:A2)`, filled down. In `C2`: `=ROUNDUP(B2/700, 0)`, filled do
 ```{pyodide}
 #| exercise: seq_3_py
 #| setup: true
+from perfinpy import months_to_fund
 import math
-def months_to_fund(goal, monthly):
-    return math.ceil(goal / monthly)
 ```
 
 ```{pyodide}

@@ -6,6 +6,7 @@ webr:
     - dplyr
 pyodide:
   packages:
+    - perfinpy
     - pandas
 ---
 
@@ -192,8 +193,7 @@ The same formula returns \$12,372.64.
 ```{pyodide}
 #| exercise: balance_2_py
 #| setup: true
-def hysa_balance(principal, annual_apy, years=1):
-    return principal * (1 + annual_apy) ** years
+from perfinpy import hysa_balance
 ```
 
 ```{pyodide}
@@ -285,9 +285,7 @@ This returns \$439 (\$440 vs. \$1).
 ```{pyodide}
 #| exercise: balance_3_py
 #| setup: true
-def hysa_balance(principal, annual_apy, years=1):
-    return principal * (1 + annual_apy) ** years
-
+from perfinpy import hysa_balance
 import pandas as pd
 banks = pd.DataFrame({
     "bank": ["Regular bank", "Ally", "Discover", "Amex"],

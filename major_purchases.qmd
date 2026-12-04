@@ -6,6 +6,7 @@ webr:
     - dplyr
 pyodide:
   packages:
+    - perfinpy
     - pandas
 ---
 
@@ -186,8 +187,7 @@ The same formula returns \$2,000.
 ```{pyodide}
 #| exercise: rentbuy_2_py
 #| setup: true
-def rent_buy_threshold(home_value, unrecoverable_rate=0.05):
-    return (home_value * unrecoverable_rate) / 12
+from perfinpy import rent_buy_threshold
 ```
 
 ```{pyodide}
@@ -273,9 +273,7 @@ In `B2`, filled down: `=A2*0.05/12`. Then `=COUNTIF(B2:B5, ">2000")` returns 2 (
 ```{pyodide}
 #| exercise: rentbuy_3_py
 #| setup: true
-def rent_buy_threshold(home_value, unrecoverable_rate=0.05):
-    return (home_value * unrecoverable_rate) / 12
-
+from perfinpy import rent_buy_threshold
 import pandas as pd
 homes = pd.DataFrame({"home_value": [300000, 400000, 500000, 600000]})
 ```
@@ -508,10 +506,7 @@ This returns \$306,931.01.
 ```{pyodide}
 #| exercise: mortgage_2_py
 #| setup: true
-def mortgage_payment(principal, annual_rate, years):
-    r = annual_rate / 12
-    n = years * 12
-    return principal * (r * (1 + r) ** n) / ((1 + r) ** n - 1)
+from perfinpy import mortgage_payment
 ```
 
 ```{pyodide}
@@ -611,10 +606,7 @@ This returns \$416,979.04.
 ```{pyodide}
 #| exercise: mortgage_3_py
 #| setup: true
-def mortgage_payment(principal, annual_rate, years):
-    r = annual_rate / 12
-    n = years * 12
-    return principal * (r * (1 + r) ** n) / ((1 + r) ** n - 1)
+from perfinpy import mortgage_payment
 ```
 
 ```{pyodide}
@@ -764,10 +756,7 @@ Interest is \$2,400, so only \$477.84 goes to principal.
 ```{pyodide}
 #| exercise: first_1_py
 #| setup: true
-def mortgage_payment(principal, annual_rate, years):
-    r = annual_rate / 12
-    n = years * 12
-    return principal * (r * (1 + r) ** n) / ((1 + r) ** n - 1)
+from perfinpy import mortgage_payment
 ```
 
 ```{pyodide}
@@ -867,10 +856,7 @@ This returns 83.4.
 ```{pyodide}
 #| exercise: first_2_py
 #| setup: true
-def mortgage_payment(principal, annual_rate, years):
-    r = annual_rate / 12
-    n = years * 12
-    return principal * (r * (1 + r) ** n) / ((1 + r) ** n - 1)
+from perfinpy import mortgage_payment
 ```
 
 ```{pyodide}
@@ -966,10 +952,7 @@ Or skip the table: `=-CUMPRINC(6%/12, 360, 480000, 1, 60, 0)` returns \$33,339.0
 ```{pyodide}
 #| exercise: first_3_py
 #| setup: true
-def mortgage_payment(principal, annual_rate, years):
-    r = annual_rate / 12
-    n = years * 12
-    return principal * (r * (1 + r) ** n) / ((1 + r) ** n - 1)
+from perfinpy import mortgage_payment
 ```
 
 ```{pyodide}

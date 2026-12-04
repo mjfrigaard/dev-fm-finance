@@ -6,6 +6,7 @@ webr:
     - dplyr
 pyodide:
   packages:
+    - perfinpy
     - pandas
 ---
 
@@ -185,9 +186,7 @@ In `C2`, filled down: `=5000 * B2`. The emergency fund gets \$500, and `=SUM(C2:
 ```{pyodide}
 #| exercise: pyf_2_py
 #| setup: true
-def monthly_savings(gross_monthly_income, savings_rate):
-    return gross_monthly_income * savings_rate
-
+from perfinpy import monthly_savings
 import pandas as pd
 split = pd.DataFrame({
     "destination": ["Emergency fund", "401(k) match", "Sinking funds", "Investing"],
@@ -295,8 +294,7 @@ This returns \$975. The six-month average (\$5,000) would give \$1,250, which a 
 ```{pyodide}
 #| exercise: pyf_3_py
 #| setup: true
-def monthly_savings(gross_monthly_income, savings_rate):
-    return gross_monthly_income * savings_rate
+from perfinpy import monthly_savings
 ```
 
 ```{pyodide}

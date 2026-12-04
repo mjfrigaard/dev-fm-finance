@@ -6,6 +6,7 @@ webr:
     - dplyr
 pyodide:
   packages:
+    - perfinpy
     - pandas
 ---
 
@@ -283,9 +284,7 @@ The tiers are Danger zone, Average, Strong, FI path, Danger zone. The last one s
 ```{pyodide}
 #| exercise: rate_3_py
 #| setup: true
-def savings_rate(income, spending):
-    return ((income - spending) / income) * 100
-
+from perfinpy import savings_rate
 import numpy as np
 import pandas as pd
 levels = pd.DataFrame({"spending": [4700, 4250, 3750, 3250, 5200]})

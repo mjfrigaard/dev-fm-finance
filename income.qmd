@@ -1,6 +1,9 @@
 ---
 title: "Income"
 engine: knitr
+pyodide:
+  packages:
+    - perfinpy
 ---
 
 {{< include ./_extensions/r-wasm/live/_knitr.qmd >}}
@@ -297,9 +300,7 @@ Growth is \$1,039,374 of the \$1,413,774 total.
 ```{pyodide}
 #| exercise: wealth_2_py
 #| setup: true
-def wealth_formula(median_income, savings_rate, annual_return, years):
-    annual_savings = median_income * savings_rate
-    return annual_savings * (((1 + annual_return) ** years - 1) / annual_return)
+from perfinpy import wealth_formula
 ```
 
 ```{pyodide}
@@ -408,9 +409,7 @@ The answer is year 18.
 ```{pyodide}
 #| exercise: wealth_3_py
 #| setup: true
-def wealth_formula(median_income, savings_rate, annual_return, years):
-    annual_savings = median_income * savings_rate
-    return annual_savings * (((1 + annual_return) ** years - 1) / annual_return)
+from perfinpy import wealth_formula
 ```
 
 ```{pyodide}
@@ -1078,11 +1077,7 @@ Growth is \$153,022 of the \$243,022 total.
 ```{pyodide}
 #| exercise: raise_2_py
 #| setup: true
-def raise_invested_value(monthly_raise, invest_share, rate, years):
-    contribution = monthly_raise * invest_share
-    monthly_rate = rate / 12
-    periods = years * 12
-    return contribution * (((1 + monthly_rate) ** periods - 1) / monthly_rate)
+from perfinpy import raise_invested_value
 ```
 
 ```{pyodide}
@@ -1191,11 +1186,7 @@ The answer is 20 years.
 ```{pyodide}
 #| exercise: raise_3_py
 #| setup: true
-def raise_invested_value(monthly_raise, invest_share, rate, years):
-    contribution = monthly_raise * invest_share
-    monthly_rate = rate / 12
-    periods = years * 12
-    return contribution * (((1 + monthly_rate) ** periods - 1) / monthly_rate)
+from perfinpy import raise_invested_value
 ```
 
 ```{pyodide}
