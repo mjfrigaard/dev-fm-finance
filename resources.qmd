@@ -1,0 +1,241 @@
+---
+title: "Resources"
+---
+
+A short, opinionated list of further reading and tools.
+
+## Books
+
+  * *The Psychology of Money*, by [Morgan Housel](https://www.morganhousel.com/) [^housel2020psychology]
+  * *I Will Teach You to Be Rich* (2nd ed.), by [Ramit Sethi](https://www.iwillteachyoutoberich.com/) [^sethi2019will]
+  * *The Algebra of Wealth*, by [Scott Galloway](https://www.profgalloway.com/) [^galloway2024algebra]
+  * *The Little Book of Common Sense Investing*, by John C. Bogle [^bogle2017little]
+  * *The Simple Path to Wealth*, by J. L. Collins [^collins2016simple]
+
+[^housel2020psychology]: [The Psychology of Money: Timeless Lessons on Wealth, Greed, and Happiness](https://www.harriman-house.com/psychologyofmoney). Housel, Morgan. 2020.
+
+[^sethi2019will]: [I Will Teach You to Be Rich (2nd ed.)](https://www.hachettebookgroup.com/titles/ramit-sethi/i-will-teach-you-to-be-rich-second-edition/9781523505746/). Sethi, Ramit. 2019.
+
+[^galloway2024algebra]: [The Algebra of Wealth: A Simple Formula for Financial Security](https://www.stern.nyu.edu/experience-stern/faculty-research/algebra-wealth-simple-formula-financial-security). Galloway, Scott. 2024.
+
+[^bogle2017little]: [The Little Book of Common Sense Investing (10th Anniversary ed.)](https://www.wiley.com/en-us/The+Little+Book+of+Common+Sense+Investing%3A+The+Only+Way+to+Guarantee+Your+Fair+Share+of+Stock+Market+Returns%2C+10th+Anniversary+Edition-p-9781119404507). Bogle, John C. 2017.
+
+[^collins2016simple]: [The Simple Path to Wealth](https://jlcollinsnh.com/the-simple-path-to-wealth/). Collins, J. L. 2016.
+
+## Podcasts & channels
+
+  * [Rational Reminder](https://rationalreminder.ca/): Ben Felix and Cameron Passmore's evidence-based investing podcast (also on [YouTube](https://www.youtube.com/@rationalreminder))
+  * [Common Sense Investing](https://www.youtube.com/@BenFelixCSI): Ben Felix's short-form video series at PWL Capital
+  * [The Prof G Pod](https://www.profgalloway.com/podcasts/) and *Prof G Markets*: Scott Galloway's podcasts on business, markets, and personal finance
+  * [The Money Guy Show](https://moneyguy.com/): Brian Preston and Bo Hanson's show, home of the [Financial Order of Operations](https://moneyguy.com/guide/foo/) referenced in Budgeting, Managing Debt, and Emergency Fund [^preston2024foo]
+
+[^preston2024foo]: [The Financial Order of Operations](https://moneyguy.com/guide/foo/). Preston, Brian. 2024.
+
+## Blogs & sites
+
+  * [morganhousel.com](https://www.morganhousel.com/): Morgan Housel's writing
+  * [Collaborative Fund blog](https://collabfund.com/blog/): where many *Psychology of Money* essays first appeared
+  * [iwillteachyoutoberich.com](https://www.iwillteachyoutoberich.com/): Ramit Sethi's site, including the [Conscious Spending Plan](https://www.iwillteachyoutoberich.com/conscious-spending-basics/)
+  * [PWL Capital research](https://www.pwlcapital.com/category/research/): Ben Felix's firm publishes white papers on housing, factor investing, and human capital
+  * [profgalloway.com](https://www.profgalloway.com/): Scott Galloway's weekly *No Mercy / No Malice* newsletter and writing
+
+## Communities
+
+  * [r/personalfinance](https://www.reddit.com/r/personalfinance/): the
+    wiki is unusually good
+  * [Bogleheads](https://www.bogleheads.org/): forum and wiki around
+    low-cost index investing, the community John Bogle inspired
+
+## Tools
+
+  * Spreadsheets (Google Sheets / Excel): still the most flexible option
+  * Account aggregators (Monarch, Copilot, YNAB)
+
+## Notable Differences Between R and Python {#sec-r-vs-python}
+
+This section collects differences between R and Python that matter when you read or adapt the code on this site. Use it as a reference when an example behaves differently than you expect.
+
+### String Formatting {#sec-string-formatting}
+
+:::{layout="[50,50]" layout-valign="top"}
+
+R uses `paste()`, `paste0()`, `sprintf()`, or `glue::glue()` for string construction.
+
+Python uses [f-strings](https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals), the `.format()` method, or `%` formatting.
+
+:::
+
+:::{layout="[50,50]" layout-valign="top"}
+
+```r
+name <- "John"
+paste0("Hello, ", name)
+glue::glue("Hello, {name}")
+```
+
+```python
+name = "John"
+f"Hello, {name}"
+```
+
+:::
+
+### Whitespace Rules {#sec-whitespace-rules}
+
+:::{layout="[50,50]" layout-valign="top"}
+
+Spaces, line breaks, and indentation are flexible and stylistic in R.
+
+In Python, indentation is **syntactic** (inconsistent indentation raises an `IndentationError`). Blank lines are ignored but can be used to separate code blocks for readability.
+
+:::
+
+:::{layout="[50,50]" layout-valign="top"}
+
+```r
+# R: all of this is valid
+# and produces the same result
+
+# Clean, conventional style
+if (x > 0) {
+  result <- x * 2
+  print(result)
+}
+
+# Messy but still valid
+if(x>0){result<-x*2
+    print(result)}
+
+# Extreme and ugly but works
+if   (  x > 0  )    {
+result        <-x*2
+   print(   result   )
+              }
+```
+
+```python
+# Python: indentation matters
+# Correct: consistent 4-space
+# indentation
+if x > 0:
+    result = x * 2
+    print(result)
+
+# Blank lines are fine:
+# they improve readability
+def process(x):
+
+    if x > 0:
+        result = x * 2
+
+        print(result)
+
+    return result
+
+# Raises IndentationError
+if x > 0:
+    result = x * 2
+        print(result) # ❌ bad indent
+```
+
+:::
+
+### Indexing {#sec-indexing}
+
+:::{layout="[50,50]" layout-valign="top"}
+
+R uses **1-based** indexing.
+
+Python uses **0-based** indexing.
+
+:::
+
+:::{layout="[50,50]" layout-valign="top"}
+
+```r
+vec <- c("a", "b", "c")
+vec[1]   # returns "a"
+```
+
+```python
+lst = ["a", "b", "c"]
+lst[0]   # returns "a"
+```
+
+:::
+
+### Missing Values {#sec-missing-values}
+
+:::{layout="[50,50]" layout-valign="top"}
+
+R uses `NA` (with variants like `NA_integer_`, `NA_character_`), plus `NULL` and `NaN`.
+
+Python uses `None` natively; `polars` represents missing values as `null` in its columnar data structures.
+
+:::
+
+:::{layout="[50,50]" layout-valign="top"}
+
+```r
+x <- c(1, NA, 3)
+is.na(x)
+```
+
+```python
+import polars as pl
+s = pl.Series([1, None, 3])
+s.is_null()
+```
+
+:::
+
+### Package Management {#sec-package-management}
+
+:::{layout="[50,50]" layout-valign="top"}
+
+In R, packages are installed with `install.packages()` and loaded with `library()`.
+
+In Python, packages are installed via `pip` or `conda` from the terminal and loaded with `import`.
+
+:::
+
+:::{layout="[50,50]" layout-valign="top"}
+
+```r
+install.packages("dplyr")
+library(dplyr)
+```
+
+```python
+# terminal: pip install polars
+import polars as pl
+```
+
+:::
+
+### Comments {#sec-comments}
+
+:::{layout="[50,50]" layout-valign="top"}
+
+In R, comments are single-line only, using `#`. No multi-line comment syntax.
+
+In Python, single-line comments use `#`. Triple-quoted strings (`"""..."""`) are commonly used as block comments or docstrings.
+
+:::
+
+:::{layout="[50,50]" layout-valign="top"}
+
+```r
+# This is a comment
+```
+
+```python
+# This is a comment
+
+"""
+This is a multi-line
+comment or docstring.
+"""
+```
+
+:::

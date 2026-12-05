@@ -16,7 +16,7 @@ Savings            savings_strategies, high_yield_accounts, automating_savings
 Investing          investing_basics, retirement_accounts, index_funds, asset_allocation
 Taxes & Insurance  taxes, insurance
 Planning           financial_goals, major_purchases, estate_planning
-Resources          r_vs_py, setup
+Resources          resources, r-reference, py-reference, setup
 ```
 
 Shared setup code lives in `_common.R` and `_common.py`. Themes are in `custom.scss`, `terminal.scss`, `light.scss`, and `dark.scss`.

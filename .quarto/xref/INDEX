@@ -58,5 +58,14 @@
   },
   "tracking_spending.qmd": {
     "tracking_spending.html": "7c005180"
+  },
+  "py-reference.qmd": {
+    "py-reference.html": "a02deb7d"
+  },
+  "r-reference.qmd": {
+    "r-reference.html": "d5b9822a"
+  },
+  "resources.qmd": {
+    "resources.html": "8cd37e2a"
   }
 }

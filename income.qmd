@@ -862,8 +862,6 @@ fixed_cost_pct(fixed_costs=1760, take_home=3200)
 
 Python's approach emphasizes explicit intermediate steps. This reads top to bottom and makes debugging easier since you can inspect `ratio` along the way.
 
-Read more about the pipe operator in [R vs. Python](r_vs_py.qmd#sec-pipe-operator).
-
 ### Exercise: Pipes
 
 Rewrite the nested call below with the pipe so it reads left to right. Use the pricier apartment: \$2,160 of fixed costs on \$3,200.

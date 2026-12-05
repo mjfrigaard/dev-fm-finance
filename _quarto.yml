@@ -45,7 +45,9 @@ website:
           - estate_planning.qmd
       - section: "Resources"
         contents:
-          - r_vs_py.qmd
+          - resources.qmd
+          - r-reference.qmd
+          - py-reference.qmd
           - setup.qmd
 
 format:

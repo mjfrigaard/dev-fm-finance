@@ -165,6 +165,39 @@
     ]
   },
   {
+    "objectID": "r-reference.html",
+    "href": "r-reference.html",
+    "title": "R Reference",
+    "section": "",
+    "text": "A quick reference to the R concepts used throughout this site.",
+    "crumbs": [
+      "Resources",
+      "R Reference"
+    ]
+  },
+  {
+    "objectID": "r-reference.html#functions-in-r",
+    "href": "r-reference.html#functions-in-r",
+    "title": "R Reference",
+    "section": "1 Functions in R",
+    "text": "1 Functions in R\nFunctions perform operations (calculate, transform, model, graph) on various objects that contain information (blood pressure measurements, monthly sales, political party affiliation, etc.)\n\n\nshow/hide\npercent_of_income &lt;- function(expense, income) {\n  (expense / income) * 100\n}\n\npercent_of_income(expense = 1500, income = 5000)\n#&gt; [1] 30\n\n\nThe pattern is name &lt;- function(inputs) { body }. The last expression in the body is returned automatically; return() is optional.",
+    "crumbs": [
+      "Resources",
+      "R Reference"
+    ]
+  },
+  {
+    "objectID": "r-reference.html#types-of-objects-in-r",
+    "href": "r-reference.html#types-of-objects-in-r",
+    "title": "R Reference",
+    "section": "2 Types of objects in R",
+    "text": "2 Types of objects in R\n\n2.1 Vectors\nVectors are one-dimensional containers where every value has the same type.\n\nAtomic vectors\nThe four atomic types: logical, integer, double, and character.\n\n\nshow/hide\nc(TRUE, FALSE, TRUE)              # logical\n#&gt; [1]  TRUE FALSE  TRUE\nc(1L, 2L, 3L)                     # integer\n#&gt; [1] 1 2 3\nc(1.5, 2.0, 3.14)                 # double\n#&gt; [1] 1.50 2.00 3.14\nc(\"apple\", \"banana\", \"cherry\")    # character\n#&gt; [1] \"apple\"  \"banana\" \"cherry\"\n\n\n\n\nS3 vectors\nS3 vectors (factors, dates, date-times, durations) are atomic vectors with extra class metadata that gives them specialized behavior.\n\n\nshow/hide\nfactor(c(\"low\", \"med\", \"high\"),\n       levels = c(\"low\", \"med\", \"high\"))   # factor\n#&gt; [1] low  med  high\n#&gt; Levels: low med high\nas.Date(\"2026-01-15\")                      # date\n#&gt; [1] \"2026-01-15\"\nas.POSIXct(\"2026-01-15 09:30:00\")          # date-time\n#&gt; [1] \"2026-01-15 09:30:00 MST\"\nas.difftime(2, units = \"hours\")            # duration\n#&gt; Time difference of 2 hours\n\n\n\n\n\n2.2 Matrices\nTwo dimensional objects. All values must share the same atomic type.\n\n\nshow/hide\nmatrix(1:6, nrow = 2, ncol = 3)\n#&gt;      [,1] [,2] [,3]\n#&gt; [1,]    1    3    5\n#&gt; [2,]    2    4    6\n\n\n\n\n2.3 Arrays\nMultidimensional objects. Same-type values; dimensions defined by dim().\n\n\nshow/hide\narray(1:12, dim = c(2, 3, 2))\n#&gt; , , 1\n#&gt; \n#&gt;      [,1] [,2] [,3]\n#&gt; [1,]    1    3    5\n#&gt; [2,]    2    4    6\n#&gt; \n#&gt; , , 2\n#&gt; \n#&gt;      [,1] [,2] [,3]\n#&gt; [1,]    7    9   11\n#&gt; [2,]    8   10   12\n\n\n\n\n2.4 Data frames & tibbles\nRectangular objects: each column is a vector, and columns can be different types. Tibbles are tidyverse-style data frames with nicer printing and stricter behavior.\n\n\nshow/hide\ntibble::tibble(\n  name = c(\"Alice\", \"Bob\", \"Carol\"),\n  age  = c(34L, 28L, 41L),\n  paid = c(TRUE, FALSE, TRUE)\n)\n#&gt; # A tibble: 3 × 3\n#&gt;   name    age paid \n#&gt;   &lt;chr&gt; &lt;int&gt; &lt;lgl&gt;\n#&gt; 1 Alice    34 TRUE \n#&gt; 2 Bob      28 FALSE\n#&gt; 3 Carol    41 TRUE\n\n\n\n\n2.5 Lists\nRecursive objects: each element can be any object, including another list. The most flexible container in R, and the building block underneath data frames, model objects, and JSON-like data.\n\n\nshow/hide\nlist(\n  numbers = c(1, 2, 3),\n  name    = \"Alice\",\n  flags   = c(TRUE, FALSE),\n  nested  = list(a = 1, b = \"two\")\n)\n#&gt; $numbers\n#&gt; [1] 1 2 3\n#&gt; \n#&gt; $name\n#&gt; [1] \"Alice\"\n#&gt; \n#&gt; $flags\n#&gt; [1]  TRUE FALSE\n#&gt; \n#&gt; $nested\n#&gt; $nested$a\n#&gt; [1] 1\n#&gt; \n#&gt; $nested$b\n#&gt; [1] \"two\"",
+    "crumbs": [
+      "Resources",
+      "R Reference"
+    ]
+  },
+  {
     "objectID": "managing_debt.html",
     "href": "managing_debt.html",
     "title": "Managing Debt",
@@ -455,7 +488,7 @@
     "href": "income.html#using-pipes-in-r",
     "title": "Income",
     "section": "6 Using Pipes in R",
-    "text": "6 Using Pipes in R\nThe pipe operator (|&gt;) passes the output of one function directly into the next function as its first argument, so the code reads left to right instead of inside out. fixed_cost_ratio() already multiplies by 100, so we can pipe its result into round() and then paste0() to add the percent sign.\nfixed_cost_ratio(fixed_costs = 1760, take_home = 3200) |&gt; round(1) |&gt; paste0(\"%\")\nRead that as: compute the ratio, then round it, then add the %. The version without a pipe nests the calls and reads from the inside out, which is harder to follow.\npaste0(round(fixed_cost_ratio(fixed_costs = 1760, take_home = 3200), 1), \"%\")\nWhen steps always belong together, wrap them in a single function so callers only see one name.\n\nfixed_cost_pct &lt;- function(fixed_costs, take_home) {\n  fixed_cost_ratio(fixed_costs, take_home) |&gt;\n    round(1) |&gt;\n    paste0(\"%\")\n}\n\n\nfixed_cost_pct(fixed_costs = 1760, take_home = 3200)\n#&gt; [1] \"55%\"\n\nPython has no native pipe operator. The equivalent is storing the result from fixed_cost_ratio() in a variable and passing it to the next step:\n\ndef fixed_cost_pct(fixed_costs, take_home):\n    ratio = fixed_cost_ratio(fixed_costs, take_home)\n    return f\"{ratio:.1f}%\"\n\n\nfixed_cost_pct(fixed_costs=1760, take_home=3200)\n#&gt; '55.0%'\n\nPython’s approach emphasizes explicit intermediate steps. This reads top to bottom and makes debugging easier since you can inspect ratio along the way.\nRead more about the pipe operator in R vs. Python.\n\n6.1 Exercise: Pipes\nRewrite the nested call below with the pipe so it reads left to right. Use the pricier apartment: $2,160 of fixed costs on $3,200.\n\n\n\n\n\n\n\n\n\n\n\n\nEach step after the pipe takes the previous result as its first argument: round(1), then paste0(\"%\").\n\n\nfixed_cost_ratio(2160, 3200) |&gt; round(1) |&gt; paste0(\"%\")",
+    "text": "6 Using Pipes in R\nThe pipe operator (|&gt;) passes the output of one function directly into the next function as its first argument, so the code reads left to right instead of inside out. fixed_cost_ratio() already multiplies by 100, so we can pipe its result into round() and then paste0() to add the percent sign.\nfixed_cost_ratio(fixed_costs = 1760, take_home = 3200) |&gt; round(1) |&gt; paste0(\"%\")\nRead that as: compute the ratio, then round it, then add the %. The version without a pipe nests the calls and reads from the inside out, which is harder to follow.\npaste0(round(fixed_cost_ratio(fixed_costs = 1760, take_home = 3200), 1), \"%\")\nWhen steps always belong together, wrap them in a single function so callers only see one name.\n\nfixed_cost_pct &lt;- function(fixed_costs, take_home) {\n  fixed_cost_ratio(fixed_costs, take_home) |&gt;\n    round(1) |&gt;\n    paste0(\"%\")\n}\n\n\nfixed_cost_pct(fixed_costs = 1760, take_home = 3200)\n#&gt; [1] \"55%\"\n\nPython has no native pipe operator. The equivalent is storing the result from fixed_cost_ratio() in a variable and passing it to the next step:\n\ndef fixed_cost_pct(fixed_costs, take_home):\n    ratio = fixed_cost_ratio(fixed_costs, take_home)\n    return f\"{ratio:.1f}%\"\n\n\nfixed_cost_pct(fixed_costs=1760, take_home=3200)\n#&gt; '55.0%'\n\nPython’s approach emphasizes explicit intermediate steps. This reads top to bottom and makes debugging easier since you can inspect ratio along the way.\n\n6.1 Exercise: Pipes\nRewrite the nested call below with the pipe so it reads left to right. Use the pricier apartment: $2,160 of fixed costs on $3,200.\n\n\n\n\n\n\n\n\n\n\n\n\nEach step after the pipe takes the previous result as its first argument: round(1), then paste0(\"%\").\n\n\nfixed_cost_ratio(2160, 3200) |&gt; round(1) |&gt; paste0(\"%\")",
     "crumbs": [
       "Foundations",
       "Income"
@@ -882,7 +915,7 @@
     "href": "index.html#finding-your-way-around",
     "title": "DEV (fm-finance)",
     "section": "2 Finding your way around",
-    "text": "2 Finding your way around\nUse the sidebar on the left to pick a chapter. The sidebar also has a Resources section with two reference pages. Getting set up walks through installing R, Python, RStudio, and Positron on your own computer. Nobody needs these steps to do the exercises, since everything here runs in the browser; they’re for when you want to run the code locally. R vs. Python is a quick reference for the main differences in syntax and style between the two languages.",
+    "text": "2 Finding your way around\nUse the sidebar on the left to pick a chapter. The sidebar also has a Resources section. Resources lists books, podcasts, and sites for further reading, plus the main differences between R and Python. The R Reference and Python Reference pages show the functions and object types the exercises use, side by side. Getting set up walks through installing R, Python, RStudio, and Positron on your own computer. Nobody needs these steps to do the exercises, since everything here runs in the browser; they’re for when you want to run the code locally.",
     "crumbs": [
       "DEV (fm-finance)"
     ]
@@ -987,25 +1020,124 @@
     ]
   },
   {
-    "objectID": "r_vs_py.html",
-    "href": "r_vs_py.html",
-    "title": "R vs. Python",
+    "objectID": "py-reference.html",
+    "href": "py-reference.html",
+    "title": "Python Reference",
     "section": "",
-    "text": "The sections below are a quick reference for the most important differences in syntax and style between R and Python. Don’t worry about memorizing these right now—just know that they exist, and you’ll see examples of each in the next chapters.\n\n\n\n\n\nR uses &lt;- (preferred convention) or = for assignment.\n\n\nPython Uses = for assignment.\n\n\n\n\n\n\nx &lt;- 10\n\n\nx = 10\n\n\n\n\n\n\n\n\n\nR Functions are created with function() and assigned to a variable. Function bodies are wrapped in curly braces {}.\n\n\nPython Functions are defined with the def keyword, followed by a colon and an indented body.\n\n\n\n\n\n\nadd_fun &lt;- function(a, b) {\n  a + b\n}\n\n\ndef add_fun(a, b):\n    return a + b\n\n\n\n\n\n\n\n\n\nR automatically returns the last evaluated expression. The return() function is optional.\n\n\nPython requires an explicit return statement to return a value—otherwise returns None.\n\n\n\n\n\n\ndouble_fun &lt;- function(x) x * 2\n\n\ndef double_fun(x):\n    return x * 2\n\n\n\n\n\n\n\n\n\nR has a built-in pipe |&gt; (base R) and the popular %&gt;% operator from magrittr/dplyr for chaining operations.\n\n\nPython has no native pipe operator. Chaining is done via method calls—polars is especially well-suited for this style.\n\n\n\n\n\n\ndata |&gt;\n  filter(x &gt; 5) |&gt;\n  summarise(avg = mean(x))\n\n\nimport polars as pl\n\n(\n    data\n    .filter(pl.col(\"x\") &gt; 5)\n    .select(pl.col(\"x\").mean().alias(\"avg\"))\n)\n\n\n\n\n\n\n\n\n\nR uses paste(), paste0(), sprintf(), or glue::glue() for string construction.\n\n\nPython uses f-strings, the .format() method, or % formatting.\n\n\n\n\n\n\nname &lt;- \"John\"\npaste0(\"Hello, \", name)\nglue::glue(\"Hello, {name}\")\n\n\nname = \"John\"\nf\"Hello, {name}\"\n\n\n\n\n\n\n\n\n\nR uses curly braces {} to define code blocks. Indentation is purely stylistic.\n\n\nPython uses indentation (typically 4 spaces) to define code blocks. Indentation is syntactically required.\n\n\n\n\n\n\nif (x &gt; 0) {\n  print(\"positive\")\n}\n\n\nif x &gt; 0:\n    print(\"positive\")\n\n\n\n\n\n\n\n\n\nSpaces, line breaks, and indentation are flexible and stylistic in R\n\n\nIn Python, indentation is syntactic (inconsistent indentation raises an IndentationError). Blank lines are ignored but can be used to separate code blocks for readability.\n\n\n\n\n\n\n# R — all of this is valid \n# and produces the same result\n\n# Clean, conventional style\nif (x &gt; 0) {\n  result &lt;- x * 2\n  print(result)\n}\n\n# Messy but still valid\nif(x&gt;0){result&lt;-x*2\n    print(result)}\n\n# Extreme and ugly but works\nif   (  x &gt; 0  )    {\nresult        &lt;-x*2\n   print(   result   )\n              }\n\n\n# Python — indentation matters\n# Correct: consistent 4-space \n# indentation\nif x &gt; 0:\n    result = x * 2\n    print(result)\n\n# Blank lines are fine \n# they improve readability\ndef process(x):\n\n    if x &gt; 0:\n        result = x * 2\n\n        print(result)\n\n    return result\n\n# Raises IndentationError\nif x &gt; 0:\n    result = x * 2\n        print(result) # ❌ bad indent\n\n\n\n\n\n\n\n\n\nR uses 1-based indexing.\n\n\nPython uses 0-based indexing.\n\n\n\n\n\n\nvec &lt;- c(\"a\", \"b\", \"c\")\nvec[1]   # returns \"a\"\n\n\nlst = [\"a\", \"b\", \"c\"]\nlst[0]   # returns \"a\"\n\n\n\n\n\n\n\n\n\nR uses NA (with variants like NA_integer_, NA_character_), plus NULL and NaN.\n\n\nPython uses None natively; polars represents missing values as null in its columnar data structures.\n\n\n\n\n\n\nx &lt;- c(1, NA, 3)\nis.na(x)\n\n\nimport polars as pl\ns = pl.Series([1, None, 3])\ns.is_null()\n\n\n\n\n\n\n\n\n\nIn R, vectors are first-class citizens—most operations are vectorized by default.\n\n\nIn Python, native lists are not vectorized. Vector math requires numpy or columnar libraries like polars.\n\n\n\n\n\n\nc(1, 2, 3) * 2   \n# returns c(2, 4, 6)\n\n\nimport polars as pl\npl.Series([1, 2, 3]) * 2   \n# returns Series [2, 4, 6]\n\n\n\n\n\n\n\n\n\nIn R, packages are installed with install.packages() and loaded with library().\n\n\nIn Python, packages are installed via pip or conda from the terminal and loaded with import.\n\n\n\n\n\n\ninstall.packages(\"dplyr\")\nlibrary(dplyr)\n\n\n# terminal: pip install polars\nimport polars as pl\n\n\n\n\n\n\n\n\n\nIn R, comments are single-line only, using #. No multi-line comment syntax.\n\n\nIn Python, single-line comments use #. Triple-quoted strings (\"\"\"...\"\"\") are commonly used as block comments or docstrings.\n\n\n\n\n\n\n# This is a comment\n\n\n# This is a comment\n\n\"\"\"\nThis is a multi-line\ncomment or docstring.\n\"\"\"\n\n\n\n\n\n\n\n\n\nIn R, TRUE / FALSE (can be abbreviated as T / F).\n\n\nIn Python, True / False (capitalized, no abbreviation).\n\n\n\n\n\n\nflag &lt;- TRUE\n\n\nflag = True\n\n\n\n\n\n\nR uses &, |, ! for vectorized logic; &&, || for scalar logic.\nc(TRUE, FALSE) & c(TRUE, TRUE)   # vectorized\nTRUE && FALSE                    # scalar\nPython uses and, or, not for scalar logic; &, |, ~ for vectorized logic in numpy/polars expressions.\nTrue and False  # scalar\n\nimport polars as pl\ndf.filter((pl.col(\"a\") &gt; 0) & (pl.col(\"b\") &lt; 10)) # vectorized\n\n\n\ndata.frame is built into base R; enhanced versions include tibble (tidyverse) and data.table.\ndf &lt;- data.frame(\n    name = c(\"A\", \"B\"), \n    value = c(1, 2)\n  )\nIn Python, data frames are not built-in—requires a library like polars (pl.DataFrame), which offers fast, multithreaded performance and a clean expression API.\nimport polars as pl\ndf = pl.DataFrame({\"name\": [\"A\", \"B\"], \"value\": [1, 2]})",
+    "text": "A quick reference to the Python concepts used throughout this site, aligned with the R Reference so you can map ideas between the two languages.",
     "crumbs": [
       "Resources",
-      "R vs. Python"
+      "Python Reference"
     ]
   },
   {
-    "objectID": "r_vs_py.html#sec-r-vs-python",
-    "href": "r_vs_py.html#sec-r-vs-python",
-    "title": "R vs. Python",
-    "section": "",
-    "text": "The sections below are a quick reference for the most important differences in syntax and style between R and Python. Don’t worry about memorizing these right now—just know that they exist, and you’ll see examples of each in the next chapters.\n\n\n\n\n\nR uses &lt;- (preferred convention) or = for assignment.\n\n\nPython Uses = for assignment.\n\n\n\n\n\n\nx &lt;- 10\n\n\nx = 10\n\n\n\n\n\n\n\n\n\nR Functions are created with function() and assigned to a variable. Function bodies are wrapped in curly braces {}.\n\n\nPython Functions are defined with the def keyword, followed by a colon and an indented body.\n\n\n\n\n\n\nadd_fun &lt;- function(a, b) {\n  a + b\n}\n\n\ndef add_fun(a, b):\n    return a + b\n\n\n\n\n\n\n\n\n\nR automatically returns the last evaluated expression. The return() function is optional.\n\n\nPython requires an explicit return statement to return a value—otherwise returns None.\n\n\n\n\n\n\ndouble_fun &lt;- function(x) x * 2\n\n\ndef double_fun(x):\n    return x * 2\n\n\n\n\n\n\n\n\n\nR has a built-in pipe |&gt; (base R) and the popular %&gt;% operator from magrittr/dplyr for chaining operations.\n\n\nPython has no native pipe operator. Chaining is done via method calls—polars is especially well-suited for this style.\n\n\n\n\n\n\ndata |&gt;\n  filter(x &gt; 5) |&gt;\n  summarise(avg = mean(x))\n\n\nimport polars as pl\n\n(\n    data\n    .filter(pl.col(\"x\") &gt; 5)\n    .select(pl.col(\"x\").mean().alias(\"avg\"))\n)\n\n\n\n\n\n\n\n\n\nR uses paste(), paste0(), sprintf(), or glue::glue() for string construction.\n\n\nPython uses f-strings, the .format() method, or % formatting.\n\n\n\n\n\n\nname &lt;- \"John\"\npaste0(\"Hello, \", name)\nglue::glue(\"Hello, {name}\")\n\n\nname = \"John\"\nf\"Hello, {name}\"\n\n\n\n\n\n\n\n\n\nR uses curly braces {} to define code blocks. Indentation is purely stylistic.\n\n\nPython uses indentation (typically 4 spaces) to define code blocks. Indentation is syntactically required.\n\n\n\n\n\n\nif (x &gt; 0) {\n  print(\"positive\")\n}\n\n\nif x &gt; 0:\n    print(\"positive\")\n\n\n\n\n\n\n\n\n\nSpaces, line breaks, and indentation are flexible and stylistic in R\n\n\nIn Python, indentation is syntactic (inconsistent indentation raises an IndentationError). Blank lines are ignored but can be used to separate code blocks for readability.\n\n\n\n\n\n\n# R — all of this is valid \n# and produces the same result\n\n# Clean, conventional style\nif (x &gt; 0) {\n  result &lt;- x * 2\n  print(result)\n}\n\n# Messy but still valid\nif(x&gt;0){result&lt;-x*2\n    print(result)}\n\n# Extreme and ugly but works\nif   (  x &gt; 0  )    {\nresult        &lt;-x*2\n   print(   result   )\n              }\n\n\n# Python — indentation matters\n# Correct: consistent 4-space \n# indentation\nif x &gt; 0:\n    result = x * 2\n    print(result)\n\n# Blank lines are fine \n# they improve readability\ndef process(x):\n\n    if x &gt; 0:\n        result = x * 2\n\n        print(result)\n\n    return result\n\n# Raises IndentationError\nif x &gt; 0:\n    result = x * 2\n        print(result) # ❌ bad indent\n\n\n\n\n\n\n\n\n\nR uses 1-based indexing.\n\n\nPython uses 0-based indexing.\n\n\n\n\n\n\nvec &lt;- c(\"a\", \"b\", \"c\")\nvec[1]   # returns \"a\"\n\n\nlst = [\"a\", \"b\", \"c\"]\nlst[0]   # returns \"a\"\n\n\n\n\n\n\n\n\n\nR uses NA (with variants like NA_integer_, NA_character_), plus NULL and NaN.\n\n\nPython uses None natively; polars represents missing values as null in its columnar data structures.\n\n\n\n\n\n\nx &lt;- c(1, NA, 3)\nis.na(x)\n\n\nimport polars as pl\ns = pl.Series([1, None, 3])\ns.is_null()\n\n\n\n\n\n\n\n\n\nIn R, vectors are first-class citizens—most operations are vectorized by default.\n\n\nIn Python, native lists are not vectorized. Vector math requires numpy or columnar libraries like polars.\n\n\n\n\n\n\nc(1, 2, 3) * 2   \n# returns c(2, 4, 6)\n\n\nimport polars as pl\npl.Series([1, 2, 3]) * 2   \n# returns Series [2, 4, 6]\n\n\n\n\n\n\n\n\n\nIn R, packages are installed with install.packages() and loaded with library().\n\n\nIn Python, packages are installed via pip or conda from the terminal and loaded with import.\n\n\n\n\n\n\ninstall.packages(\"dplyr\")\nlibrary(dplyr)\n\n\n# terminal: pip install polars\nimport polars as pl\n\n\n\n\n\n\n\n\n\nIn R, comments are single-line only, using #. No multi-line comment syntax.\n\n\nIn Python, single-line comments use #. Triple-quoted strings (\"\"\"...\"\"\") are commonly used as block comments or docstrings.\n\n\n\n\n\n\n# This is a comment\n\n\n# This is a comment\n\n\"\"\"\nThis is a multi-line\ncomment or docstring.\n\"\"\"\n\n\n\n\n\n\n\n\n\nIn R, TRUE / FALSE (can be abbreviated as T / F).\n\n\nIn Python, True / False (capitalized, no abbreviation).\n\n\n\n\n\n\nflag &lt;- TRUE\n\n\nflag = True\n\n\n\n\n\n\nR uses &, |, ! for vectorized logic; &&, || for scalar logic.\nc(TRUE, FALSE) & c(TRUE, TRUE)   # vectorized\nTRUE && FALSE                    # scalar\nPython uses and, or, not for scalar logic; &, |, ~ for vectorized logic in numpy/polars expressions.\nTrue and False  # scalar\n\nimport polars as pl\ndf.filter((pl.col(\"a\") &gt; 0) & (pl.col(\"b\") &lt; 10)) # vectorized\n\n\n\ndata.frame is built into base R; enhanced versions include tibble (tidyverse) and data.table.\ndf &lt;- data.frame(\n    name = c(\"A\", \"B\"), \n    value = c(1, 2)\n  )\nIn Python, data frames are not built-in—requires a library like polars (pl.DataFrame), which offers fast, multithreaded performance and a clean expression API.\nimport polars as pl\ndf = pl.DataFrame({\"name\": [\"A\", \"B\"], \"value\": [1, 2]})",
+    "objectID": "py-reference.html#functions-in-python",
+    "href": "py-reference.html#functions-in-python",
+    "title": "Python Reference",
+    "section": "1 Functions in Python",
+    "text": "1 Functions in Python\nFunctions perform operations (calculate, transform, model, graph) on various objects that contain information (blood pressure measurements, monthly sales, political party affiliation, etc.)\n\n\nshow/hide\ndef percent_of_income(expense, income):\n    return (expense / income) * 100\n\npercent_of_income(expense=1500, income=5000)\n#&gt; 30.0\n\n\nThe pattern is def name(inputs): followed by an indented body. Values are returned explicitly with return.",
     "crumbs": [
       "Resources",
-      "R vs. Python"
+      "Python Reference"
+    ]
+  },
+  {
+    "objectID": "py-reference.html#types-of-objects-in-python",
+    "href": "py-reference.html#types-of-objects-in-python",
+    "title": "Python Reference",
+    "section": "2 Types of objects in Python",
+    "text": "2 Types of objects in Python\nPython’s data containers come from two places: built-in types (scalars, list, dict, datetime) and library types from numpy (arrays) and polars (Series, DataFrame, Categorical, Enum). The library types (together with Python’s datetime module) fill R’s “typed vector” role.\n\n2.1 Vectors\nThe closest equivalent to R’s typed one-dimensional vector is a numpy array (a single dtype).\n\nAtomic vectors\nThe four atomic types: logical (bool), integer, double (float), and character (str).\n\n\nshow/hide\nnp.array([True, False, True])              # logical (bool)\n#&gt; array([ True, False,  True])\nnp.array([1, 2, 3], dtype=\"int64\")         # integer\n#&gt; array([1, 2, 3])\nnp.array([1.5, 2.0, 3.14])                 # double (float64)\n#&gt; array([1.5 , 2.  , 3.14])\nnp.array([\"apple\", \"banana\", \"cherry\"])    # character (string)\n#&gt; array(['apple', 'banana', 'cherry'], dtype='&lt;U6')\n\n\n\n\nTyped objects\nPython’s built-in datetime module supplies the scalar analogues of R’s date types (dates, date-times, durations), and polars provides the categorical/enum types for R’s factor:\n\n\nshow/hide\ndate(2026, 1, 15)                                              # date\n#&gt; datetime.date(2026, 1, 15)\ndatetime(2026, 1, 15, 9, 30, 0)                                # date-time\n#&gt; datetime.datetime(2026, 1, 15, 9, 30)\ntimedelta(hours=2)                                             # duration\n#&gt; datetime.timedelta(seconds=7200)\n\npl.Series([\"low\", \"med\", \"high\"],\n          dtype=pl.Enum([\"low\", \"med\", \"high\"]))               # factor\n\n\n\nshape: (3,)\n\n\n\n\n\n\nenum\n\n\n\n\n\"low\"\n\n\n\"med\"\n\n\n\"high\"\n\n\n\n\n\n\n\n\n\n2.2 Matrices\nTwo dimensional numpy arrays.\n\n\nshow/hide\nnp.arange(1, 7).reshape(2, 3)\n#&gt; array([[1, 2, 3],\n#&gt;        [4, 5, 6]])\n\n\n\n\n2.3 Arrays\nMultidimensional numpy arrays (ndarray).\n\n\nshow/hide\nnp.arange(1, 13).reshape(2, 3, 2)\n#&gt; array([[[ 1,  2],\n#&gt;         [ 3,  4],\n#&gt;         [ 5,  6]],\n#&gt; \n#&gt;        [[ 7,  8],\n#&gt;         [ 9, 10],\n#&gt;         [11, 12]]])\n\n\n\n\n2.4 Data frames\nRectangular objects: polars.DataFrame is the equivalent of R’s data frame / tibble. Its expression API (filter, select, with_columns, group_by().agg()) mirrors dplyr closely.\n\n\nshow/hide\npl.DataFrame({\n    \"name\": [\"Alice\", \"Bob\", \"Carol\"],\n    \"age\":  [34, 28, 41],\n    \"paid\": [True, False, True],\n})\n\n\n\nshape: (3, 3)\n\n\n\nname\nage\npaid\n\n\nstr\ni64\nbool\n\n\n\n\n\"Alice\"\n34\ntrue\n\n\n\"Bob\"\n28\nfalse\n\n\n\"Carol\"\n41\ntrue\n\n\n\n\n\n\n\n\n2.5 Lists & dicts\nRecursive objects: Python’s list is the closest match to R’s list but unkeyed; dict is the closer fit when elements have names.\n\n\nshow/hide\n[1, 2, 3, \"Alice\", [True, False]]\n#&gt; [1, 2, 3, 'Alice', [True, False]]\n\n\n\n\nshow/hide\n{\n    \"numbers\": [1, 2, 3],\n    \"name\":    \"Alice\",\n    \"flags\":   [True, False],\n    \"nested\":  {\"a\": 1, \"b\": \"two\"},\n}\n#&gt; {'numbers': [1, 2, 3], 'name': 'Alice', 'flags': [True, False], 'nested': {'a': 1, 'b': 'two'}}",
+    "crumbs": [
+      "Resources",
+      "Python Reference"
+    ]
+  },
+  {
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "Resources",
+    "section": "",
+    "text": "A short, opinionated list of further reading and tools.",
+    "crumbs": [
+      "Resources",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#books",
+    "href": "resources.html#books",
+    "title": "Resources",
+    "section": "1 Books",
+    "text": "1 Books\n\nThe Psychology of Money, by Morgan Housel 1\nI Will Teach You to Be Rich (2nd ed.), by Ramit Sethi 2\nThe Algebra of Wealth, by Scott Galloway 3\nThe Little Book of Common Sense Investing, by John C. Bogle 4\nThe Simple Path to Wealth, by J. L. Collins 5",
+    "crumbs": [
+      "Resources",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#podcasts-channels",
+    "href": "resources.html#podcasts-channels",
+    "title": "Resources",
+    "section": "2 Podcasts & channels",
+    "text": "2 Podcasts & channels\n\nRational Reminder: Ben Felix and Cameron Passmore’s evidence-based investing podcast (also on YouTube)\nCommon Sense Investing: Ben Felix’s short-form video series at PWL Capital\nThe Prof G Pod and Prof G Markets: Scott Galloway’s podcasts on business, markets, and personal finance\nThe Money Guy Show: Brian Preston and Bo Hanson’s show, home of the Financial Order of Operations referenced in Budgeting, Managing Debt, and Emergency Fund 6",
+    "crumbs": [
+      "Resources",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#blogs-sites",
+    "href": "resources.html#blogs-sites",
+    "title": "Resources",
+    "section": "3 Blogs & sites",
+    "text": "3 Blogs & sites\n\nmorganhousel.com: Morgan Housel’s writing\nCollaborative Fund blog: where many Psychology of Money essays first appeared\niwillteachyoutoberich.com: Ramit Sethi’s site, including the Conscious Spending Plan\nPWL Capital research: Ben Felix’s firm publishes white papers on housing, factor investing, and human capital\nprofgalloway.com: Scott Galloway’s weekly No Mercy / No Malice newsletter and writing",
+    "crumbs": [
+      "Resources",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#communities",
+    "href": "resources.html#communities",
+    "title": "Resources",
+    "section": "4 Communities",
+    "text": "4 Communities\n\nr/personalfinance: the wiki is unusually good\nBogleheads: forum and wiki around low-cost index investing, the community John Bogle inspired",
+    "crumbs": [
+      "Resources",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#tools",
+    "href": "resources.html#tools",
+    "title": "Resources",
+    "section": "5 Tools",
+    "text": "5 Tools\n\nSpreadsheets (Google Sheets / Excel): still the most flexible option\nAccount aggregators (Monarch, Copilot, YNAB)",
+    "crumbs": [
+      "Resources",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#sec-r-vs-python",
+    "href": "resources.html#sec-r-vs-python",
+    "title": "Resources",
+    "section": "6 Notable Differences Between R and Python",
+    "text": "6 Notable Differences Between R and Python\nThis section collects differences between R and Python that matter when you read or adapt the code on this site. Use it as a reference when an example behaves differently than you expect.\n\n6.1 String Formatting\n\n\n\nR uses paste(), paste0(), sprintf(), or glue::glue() for string construction.\n\n\nPython uses f-strings, the .format() method, or % formatting.\n\n\n\n\n\n\nname &lt;- \"John\"\npaste0(\"Hello, \", name)\nglue::glue(\"Hello, {name}\")\n\n\nname = \"John\"\nf\"Hello, {name}\"\n\n\n\n\n\n6.2 Whitespace Rules\n\n\n\nSpaces, line breaks, and indentation are flexible and stylistic in R.\n\n\nIn Python, indentation is syntactic (inconsistent indentation raises an IndentationError). Blank lines are ignored but can be used to separate code blocks for readability.\n\n\n\n\n\n\n# R: all of this is valid\n# and produces the same result\n\n# Clean, conventional style\nif (x &gt; 0) {\n  result &lt;- x * 2\n  print(result)\n}\n\n# Messy but still valid\nif(x&gt;0){result&lt;-x*2\n    print(result)}\n\n# Extreme and ugly but works\nif   (  x &gt; 0  )    {\nresult        &lt;-x*2\n   print(   result   )\n              }\n\n\n# Python: indentation matters\n# Correct: consistent 4-space\n# indentation\nif x &gt; 0:\n    result = x * 2\n    print(result)\n\n# Blank lines are fine:\n# they improve readability\ndef process(x):\n\n    if x &gt; 0:\n        result = x * 2\n\n        print(result)\n\n    return result\n\n# Raises IndentationError\nif x &gt; 0:\n    result = x * 2\n        print(result) # ❌ bad indent\n\n\n\n\n\n6.3 Indexing\n\n\n\nR uses 1-based indexing.\n\n\nPython uses 0-based indexing.\n\n\n\n\n\n\nvec &lt;- c(\"a\", \"b\", \"c\")\nvec[1]   # returns \"a\"\n\n\nlst = [\"a\", \"b\", \"c\"]\nlst[0]   # returns \"a\"\n\n\n\n\n\n6.4 Missing Values\n\n\n\nR uses NA (with variants like NA_integer_, NA_character_), plus NULL and NaN.\n\n\nPython uses None natively; polars represents missing values as null in its columnar data structures.\n\n\n\n\n\n\nx &lt;- c(1, NA, 3)\nis.na(x)\n\n\nimport polars as pl\ns = pl.Series([1, None, 3])\ns.is_null()\n\n\n\n\n\n6.5 Package Management\n\n\n\nIn R, packages are installed with install.packages() and loaded with library().\n\n\nIn Python, packages are installed via pip or conda from the terminal and loaded with import.\n\n\n\n\n\n\ninstall.packages(\"dplyr\")\nlibrary(dplyr)\n\n\n# terminal: pip install polars\nimport polars as pl\n\n\n\n\n\n6.6 Comments\n\n\n\nIn R, comments are single-line only, using #. No multi-line comment syntax.\n\n\nIn Python, single-line comments use #. Triple-quoted strings (\"\"\"...\"\"\") are commonly used as block comments or docstrings.\n\n\n\n\n\n\n# This is a comment\n\n\n# This is a comment\n\n\"\"\"\nThis is a multi-line\ncomment or docstring.\n\"\"\"",
+    "crumbs": [
+      "Resources",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#footnotes",
+    "href": "resources.html#footnotes",
+    "title": "Resources",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nThe Psychology of Money: Timeless Lessons on Wealth, Greed, and Happiness. Housel, Morgan. 2020.↩︎\nI Will Teach You to Be Rich (2nd ed.). Sethi, Ramit. 2019.↩︎\nThe Algebra of Wealth: A Simple Formula for Financial Security. Galloway, Scott. 2024.↩︎\nThe Little Book of Common Sense Investing (10th Anniversary ed.). Bogle, John C. 2017.↩︎\nThe Simple Path to Wealth. Collins, J. L. 2016.↩︎\nThe Financial Order of Operations. Preston, Brian. 2024.↩︎",
+    "crumbs": [
+      "Resources",
+      "Resources"
     ]
   },
   {
