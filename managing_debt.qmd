@@ -4,6 +4,9 @@ engine: knitr
 webr:
   packages:
     - dplyr
+    - perfinr
+  repos:
+    - https://mjfrigaard.r-universe.dev
 pyodide:
   packages:
     - perfinpy
@@ -219,9 +222,7 @@ feedback
 ```{webr}
 #| exercise: apy_2_r
 #| setup: true
-apr_to_apy <- function(apr, periods_per_year = 365) {
-  (1 + apr / periods_per_year)^periods_per_year - 1
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -309,9 +310,7 @@ feedback
 ```{webr}
 #| exercise: apy_3_r
 #| setup: true
-apr_to_apy <- function(apr, periods_per_year = 365) {
-  (1 + apr / periods_per_year)^periods_per_year - 1
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -530,10 +529,7 @@ feedback
 ```{webr}
 #| exercise: minpay_2_r
 #| setup: true
-months_to_payoff <- function(balance, monthly_payment, apr) {
-  r <- apr / 12
-  -log(1 - r * balance / monthly_payment) / log(1 + r)
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -846,9 +842,7 @@ feedback
 ```{webr}
 #| exercise: interest_2_r
 #| setup: true
-total_interest <- function(monthly_payment, n_months, principal) {
-  (monthly_payment * n_months) - principal
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -949,9 +943,7 @@ feedback
 ```{webr}
 #| exercise: interest_3_r
 #| setup: true
-total_interest <- function(monthly_payment, n_months, principal) {
-  (monthly_payment * n_months) - principal
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -1169,11 +1161,7 @@ feedback
 ```{webr}
 #| exercise: student_2_r
 #| setup: true
-monthly_standard_payment <- function(principal, annual_rate = 0.065, years = 10) {
-  r <- annual_rate / 12
-  n <- years * 12
-  principal * (r * (1 + r)^n) / ((1 + r)^n - 1)
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -1261,11 +1249,7 @@ feedback
 ```{webr}
 #| exercise: student_3_r
 #| setup: true
-monthly_standard_payment <- function(principal, annual_rate = 0.065, years = 10) {
-  r <- annual_rate / 12
-  n <- years * 12
-  principal * (r * (1 + r)^n) / ((1 + r)^n - 1)
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -1484,11 +1468,7 @@ feedback
 ```{webr}
 #| exercise: idr_2_r
 #| setup: true
-idr_monthly_payment <- function(agi, poverty_guideline = 15960,
-                                threshold_pct = 1.5, payment_rate = 0.10) {
-  discretionary <- max(0, agi - poverty_guideline * threshold_pct)
-  round((discretionary * payment_rate) / 12, 2)
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -1574,11 +1554,7 @@ feedback
 ```{webr}
 #| exercise: idr_3_r
 #| setup: true
-idr_monthly_payment <- function(agi, poverty_guideline = 15960,
-                                threshold_pct = 1.5, payment_rate = 0.10) {
-  discretionary <- max(0, agi - poverty_guideline * threshold_pct)
-  round((discretionary * payment_rate) / 12, 2)
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -1882,10 +1858,8 @@ feedback
 ```{webr}
 #| exercise: dti_3_r
 #| setup: true
+library(perfinr)
 library(dplyr)
-dti_ratio <- function(monthly_debt_payments, gross_monthly_income) {
-  (monthly_debt_payments / gross_monthly_income) * 100
-}
 borrowers <- data.frame(debt_payments = c(1000, 1750, 2500, 2800, 3200))
 ```
 
@@ -2576,7 +2550,7 @@ feedback
 ```{webr}
 #| exercise: avalanche_3_r
 #| setup: true
-order_avalanche <- function(debts) debts[order(-debts$apr), ]
+library(perfinr)
 order_snowball  <- function(debts) debts[order(debts$balance), ]
 
 payoff_sim <- function(debts, budget, order_fn) {
@@ -2835,10 +2809,8 @@ feedback
 ```{webr}
 #| exercise: util_2_r
 #| setup: true
+library(perfinr)
 library(dplyr)
-credit_utilization <- function(balance, credit_limit) {
-  (balance / credit_limit) * 100
-}
 cards <- data.frame(
   card    = c("Card A", "Card B", "Card C"),
   balance = c(300, 2700, 0),
@@ -2942,10 +2914,8 @@ feedback
 ```{webr}
 #| exercise: util_3_r
 #| setup: true
+library(perfinr)
 library(dplyr)
-credit_utilization <- function(balance, credit_limit) {
-  (balance / credit_limit) * 100
-}
 cards <- data.frame(
   card    = c("Card A", "Card B", "Card C"),
   balance = c(300, 2700, 0),

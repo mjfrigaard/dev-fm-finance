@@ -4,6 +4,9 @@ engine: knitr
 webr:
   packages:
     - dplyr
+    - perfinr
+  repos:
+    - https://mjfrigaard.r-universe.dev
 pyodide:
   packages:
     - perfinpy
@@ -235,11 +238,7 @@ feedback
 ```{webr}
 #| exercise: goal_2_r
 #| setup: true
-monthly_for_goal <- function(goal, annual_rate, months) {
-  r <- annual_rate / 12
-  if (r == 0) return(goal / months)
-  goal * r / ((1 + r)^months - 1)
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -333,11 +332,7 @@ feedback
 ```{webr}
 #| exercise: goal_3_r
 #| setup: true
-monthly_for_goal <- function(goal, annual_rate, months) {
-  r <- annual_rate / 12
-  if (r == 0) return(goal / months)
-  goal * r / ((1 + r)^months - 1)
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -552,9 +547,7 @@ feedback
 ```{webr}
 #| exercise: seq_2_r
 #| setup: true
-months_to_fund <- function(goal, monthly) {
-  ceiling(goal / monthly)
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -642,9 +635,7 @@ feedback
 ```{webr}
 #| exercise: seq_3_r
 #| setup: true
-months_to_fund <- function(goal, monthly) {
-  ceiling(goal / monthly)
-}
+library(perfinr)
 ```
 
 ```{webr}

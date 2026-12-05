@@ -4,6 +4,9 @@ engine: knitr
 webr:
   packages:
     - dplyr
+    - perfinr
+  repos:
+    - https://mjfrigaard.r-universe.dev
 pyodide:
   packages:
     - perfinpy
@@ -219,9 +222,7 @@ feedback
 ```{webr}
 #| exercise: deduct_2_r
 #| setup: true
-break_even_years <- function(high_deductible, low_deductible, yearly_savings) {
-  (high_deductible - low_deductible) / yearly_savings
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -557,9 +558,7 @@ feedback
 ```{webr}
 #| exercise: health_2_r
 #| setup: true
-plan_cost <- function(monthly_premium, medical_cost, oop_max, employer_hsa = 0) {
-  monthly_premium * 12 + pmin(medical_cost, oop_max) - employer_hsa
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -648,9 +647,7 @@ feedback
 ```{webr}
 #| exercise: health_3_r
 #| setup: true
-plan_cost <- function(monthly_premium, medical_cost, oop_max, employer_hsa = 0) {
-  monthly_premium * 12 + pmin(medical_cost, oop_max) - employer_hsa
-}
+library(perfinr)
 ```
 
 ```{webr}

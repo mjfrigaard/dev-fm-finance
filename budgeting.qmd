@@ -4,6 +4,9 @@ engine: knitr
 webr:
   packages:
     - dplyr
+    - perfinr
+  repos:
+    - https://mjfrigaard.r-universe.dev
 pyodide:
   packages:
     - perfinpy
@@ -243,10 +246,8 @@ feedback
 ```{webr}
 #| exercise: pct_2_r
 #| setup: true
+library(perfinr)
 library(dplyr)
-percent_of_income <- function(expense, income) {
-  (expense / income) * 100
-}
 budget <- data.frame(
   category = c("Rent", "Groceries", "Transport", "Investments",
                "Savings", "Fun Money", "Other"),
@@ -353,10 +354,8 @@ feedback
 ```{webr}
 #| exercise: pct_3_r
 #| setup: true
+library(perfinr)
 library(dplyr)
-percent_of_income <- function(expense, income) {
-  (expense / income) * 100
-}
 budget <- data.frame(
   category = c("Rent", "Groceries", "Transport", "Investments",
                "Savings", "Fun Money", "Other"),
@@ -710,11 +709,8 @@ feedback
 ```{webr}
 #| exercise: annual_3_r
 #| setup: true
+library(perfinr)
 library(dplyr)
-to_annual <- function(amount, period = "daily") {
-  factors <- c(daily = 365, weekly = 52, monthly = 12)
-  amount * factors[[period]]
-}
 habits <- data.frame(
   habit  = c("Coffee", "Groceries", "Streaming"),
   amount = c(5, 150, 15.99),
@@ -928,9 +924,7 @@ feedback
 ```{webr}
 #| exercise: opp_2_r
 #| setup: true
-opportunity_cost <- function(amount, rate, years) {
-  amount * (1 + rate)^years
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -1027,9 +1021,7 @@ feedback
 ```{webr}
 #| exercise: opp_3_r
 #| setup: true
-opportunity_cost <- function(amount, rate, years) {
-  amount * (1 + rate)^years
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -1243,9 +1235,7 @@ feedback
 ```{webr}
 #| exercise: be_2_r
 #| setup: true
-months_to_break_even <- function(upfront_cost, monthly_savings) {
-  upfront_cost / monthly_savings
-}
+library(perfinr)
 ```
 
 ```{webr}

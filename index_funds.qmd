@@ -4,6 +4,9 @@ engine: knitr
 webr:
   packages:
     - dplyr
+    - perfinr
+  repos:
+    - https://mjfrigaard.r-universe.dev
 pyodide:
   packages:
     - perfinpy
@@ -216,9 +219,7 @@ feedback
 ```{webr}
 #| exercise: fee_2_r
 #| setup: true
-yearly_fee <- function(balance, expense_ratio) {
-  balance * expense_ratio
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -313,10 +314,8 @@ feedback
 ```{webr}
 #| exercise: fee_3_r
 #| setup: true
+library(perfinr)
 library(dplyr)
-yearly_fee <- function(balance, expense_ratio) {
-  balance * expense_ratio
-}
 portfolio <- data.frame(
   fund          = c("Index", "Target date", "Active"),
   balance       = c(40000, 25000, 10000),
@@ -556,11 +555,7 @@ feedback
 ```{webr}
 #| exercise: drag_2_r
 #| setup: true
-future_value_after_fees <- function(contribution, annual_return, expense_ratio, years) {
-  rate    <- (annual_return - expense_ratio) / 12
-  periods <- years * 12
-  contribution * (((1 + rate)^periods - 1) / rate)
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -658,11 +653,7 @@ feedback
 ```{webr}
 #| exercise: drag_3_r
 #| setup: true
-future_value_after_fees <- function(contribution, annual_return, expense_ratio, years) {
-  rate    <- (annual_return - expense_ratio) / 12
-  periods <- years * 12
-  contribution * (((1 + rate)^periods - 1) / rate)
-}
+library(perfinr)
 ```
 
 ```{webr}

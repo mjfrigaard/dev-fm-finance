@@ -4,6 +4,9 @@ engine: knitr
 webr:
   packages:
     - dplyr
+    - perfinr
+  repos:
+    - https://mjfrigaard.r-universe.dev
 pyodide:
   packages:
     - perfinpy
@@ -222,9 +225,7 @@ feedback
 ```{webr}
 #| exercise: fv_2_r
 #| setup: true
-future_value <- function(present_value, rate, years) {
-  present_value * (1 + rate)^years
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -535,9 +536,7 @@ feedback
 ```{webr}
 #| exercise: series_2_r
 #| setup: true
-future_value_series <- function(contribution, rate, periods) {
-  contribution * (((1 + rate)^periods - 1) / rate)
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -631,9 +630,7 @@ feedback
 ```{webr}
 #| exercise: series_3_r
 #| setup: true
-future_value_series <- function(contribution, rate, periods) {
-  contribution * (((1 + rate)^periods - 1) / rate)
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -844,9 +841,7 @@ feedback
 ```{webr}
 #| exercise: real_2_r
 #| setup: true
-real_return <- function(nominal, inflation) {
-  (1 + nominal) / (1 + inflation) - 1
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -934,9 +929,7 @@ feedback
 ```{webr}
 #| exercise: real_3_r
 #| setup: true
-real_return <- function(nominal, inflation) {
-  (1 + nominal) / (1 + inflation) - 1
-}
+library(perfinr)
 ```
 
 ```{webr}

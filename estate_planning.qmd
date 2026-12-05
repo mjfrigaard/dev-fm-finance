@@ -4,6 +4,9 @@ engine: knitr
 webr:
   packages:
     - dplyr
+    - perfinr
+  repos:
+    - https://mjfrigaard.r-universe.dev
 pyodide:
   packages:
     - perfinpy
@@ -224,9 +227,7 @@ feedback
 ```{webr}
 #| exercise: nw_2_r
 #| setup: true
-net_worth <- function(assets, debts) {
-  sum(assets) - sum(debts)
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -547,9 +548,7 @@ feedback
 ```{webr}
 #| exercise: ben_2_r
 #| setup: true
-beneficiary_share <- function(with_beneficiary, without_beneficiary) {
-  sum(with_beneficiary) / (sum(with_beneficiary) + sum(without_beneficiary))
-}
+library(perfinr)
 ```
 
 ```{webr}

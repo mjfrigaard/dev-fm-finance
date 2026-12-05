@@ -4,6 +4,9 @@ engine: knitr
 webr:
   packages:
     - dplyr
+    - perfinr
+  repos:
+    - https://mjfrigaard.r-universe.dev
 pyodide:
   packages:
     - perfinpy
@@ -220,9 +223,7 @@ feedback
 ```{webr}
 #| exercise: rentbuy_2_r
 #| setup: true
-rent_buy_threshold <- function(home_value, unrecoverable_rate = 0.05) {
-  (home_value * unrecoverable_rate) / 12
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -309,10 +310,8 @@ feedback
 ```{webr}
 #| exercise: rentbuy_3_r
 #| setup: true
+library(perfinr)
 library(dplyr)
-rent_buy_threshold <- function(home_value, unrecoverable_rate = 0.05) {
-  (home_value * unrecoverable_rate) / 12
-}
 homes <- data.frame(home_value = c(300000, 400000, 500000, 600000))
 ```
 
@@ -543,11 +542,7 @@ feedback
 ```{webr}
 #| exercise: mortgage_2_r
 #| setup: true
-mortgage_payment <- function(principal, annual_rate, years) {
-  r <- annual_rate / 12
-  n <- years * 12
-  principal * (r * (1 + r)^n) / ((1 + r)^n - 1)
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -639,11 +634,7 @@ feedback
 ```{webr}
 #| exercise: mortgage_3_r
 #| setup: true
-mortgage_payment <- function(principal, annual_rate, years) {
-  r <- annual_rate / 12
-  n <- years * 12
-  principal * (r * (1 + r)^n) / ((1 + r)^n - 1)
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -793,11 +784,7 @@ feedback
 ```{webr}
 #| exercise: first_1_r
 #| setup: true
-mortgage_payment <- function(principal, annual_rate, years) {
-  r <- annual_rate / 12
-  n <- years * 12
-  principal * (r * (1 + r)^n) / ((1 + r)^n - 1)
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -893,11 +880,7 @@ feedback
 ```{webr}
 #| exercise: first_2_r
 #| setup: true
-mortgage_payment <- function(principal, annual_rate, years) {
-  r <- annual_rate / 12
-  n <- years * 12
-  principal * (r * (1 + r)^n) / ((1 + r)^n - 1)
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -992,11 +975,7 @@ feedback
 ```{webr}
 #| exercise: first_3_r
 #| setup: true
-mortgage_payment <- function(principal, annual_rate, years) {
-  r <- annual_rate / 12
-  n <- years * 12
-  principal * (r * (1 + r)^n) / ((1 + r)^n - 1)
-}
+library(perfinr)
 ```
 
 ```{webr}

@@ -4,6 +4,9 @@ engine: knitr
 webr:
   packages:
     - dplyr
+    - perfinr
+  repos:
+    - https://mjfrigaard.r-universe.dev
 pyodide:
   packages:
     - perfinpy
@@ -221,9 +224,7 @@ feedback
 ```{webr}
 #| exercise: match_2_r
 #| setup: true
-employer_match <- function(salary, contribution_pct, match_limit_pct, match_rate) {
-  salary * pmin(contribution_pct, match_limit_pct) * match_rate
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -309,10 +310,8 @@ feedback
 ```{webr}
 #| exercise: match_3_r
 #| setup: true
+library(perfinr)
 library(dplyr)
-employer_match <- function(salary, contribution_pct, match_limit_pct, match_rate) {
-  salary * pmin(contribution_pct, match_limit_pct) * match_rate
-}
 coworkers <- data.frame(pct = c(0, 0.03, 0.06, 0.10, 0.15))
 ```
 
@@ -540,9 +539,7 @@ feedback
 ```{webr}
 #| exercise: roth_2_r
 #| setup: true
-after_tax_value <- function(contribution, tax_rate, rate, years) {
-  contribution * (1 - tax_rate) * (1 + rate)^years
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -642,10 +639,8 @@ feedback
 ```{webr}
 #| exercise: roth_3_r
 #| setup: true
+library(perfinr)
 library(dplyr)
-after_tax_value <- function(contribution, tax_rate, rate, years) {
-  contribution * (1 - tax_rate) * (1 + rate)^years
-}
 ```
 
 ```{webr}

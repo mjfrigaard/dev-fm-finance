@@ -4,6 +4,9 @@ engine: knitr
 webr:
   packages:
     - dplyr
+    - perfinr
+  repos:
+    - https://mjfrigaard.r-universe.dev
 pyodide:
   packages:
     - perfinpy
@@ -1111,11 +1114,8 @@ feedback
 ```{webr}
 #| exercise: audit_2_r
 #| setup: true
+library(perfinr)
 library(dplyr)
-subscription_opportunity_cost <- function(monthly_cost, years, rate = 0.07) {
-  annual_cost <- monthly_cost * 12
-  annual_cost * ((1 + rate)^years - 1) / rate
-}
 subs <- data.frame(
   Description = c("Netflix", "Spotify", "NYTimes Digital", "24 Hour Fitness"),
   monthly = c(15.99, 10.99, 17.00, 39.99)

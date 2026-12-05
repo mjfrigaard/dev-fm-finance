@@ -1,6 +1,11 @@
 ---
 title: "Income"
 engine: knitr
+webr:
+  packages:
+    - perfinr
+  repos:
+    - https://mjfrigaard.r-universe.dev
 pyodide:
   packages:
     - perfinpy
@@ -337,10 +342,7 @@ feedback
 ```{webr}
 #| exercise: wealth_2_r
 #| setup: true
-wealth_formula <- function(median_income, savings_rate, annual_return, years) {
-  annual_savings <- median_income * savings_rate
-  annual_savings * (((1 + annual_return)^years - 1) / annual_return)
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -453,10 +455,7 @@ feedback
 ```{webr}
 #| exercise: wealth_3_r
 #| setup: true
-wealth_formula <- function(median_income, savings_rate, annual_return, years) {
-  annual_savings <- median_income * savings_rate
-  annual_savings * (((1 + annual_return)^years - 1) / annual_return)
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -872,9 +871,7 @@ Rewrite the nested call below with the pipe so it reads left to right. Use the p
 ```{webr}
 #| exercise: pipes_r
 #| setup: true
-fixed_cost_ratio <- function(fixed_costs, take_home) {
-  (fixed_costs / take_home) * 100
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -1114,12 +1111,7 @@ feedback
 ```{webr}
 #| exercise: raise_2_r
 #| setup: true
-raise_invested_value <- function(monthly_raise, invest_share, rate, years) {
-  contribution <- monthly_raise * invest_share
-  monthly_rate <- rate / 12
-  periods      <- years * 12
-  contribution * (((1 + monthly_rate)^periods - 1) / monthly_rate)
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -1226,12 +1218,7 @@ feedback
 ```{webr}
 #| exercise: raise_3_r
 #| setup: true
-raise_invested_value <- function(monthly_raise, invest_share, rate, years) {
-  contribution <- monthly_raise * invest_share
-  monthly_rate <- rate / 12
-  periods      <- years * 12
-  contribution * (((1 + monthly_rate)^periods - 1) / monthly_rate)
-}
+library(perfinr)
 ```
 
 ```{webr}

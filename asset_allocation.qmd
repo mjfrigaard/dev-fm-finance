@@ -4,6 +4,9 @@ engine: knitr
 webr:
   packages:
     - dplyr
+    - perfinr
+  repos:
+    - https://mjfrigaard.r-universe.dev
 pyodide:
   packages:
     - perfinpy
@@ -231,9 +234,7 @@ feedback
 ```{webr}
 #| exercise: mix_2_r
 #| setup: true
-portfolio_return <- function(stock_pct, stock_return, bond_return) {
-  stock_pct * stock_return + (1 - stock_pct) * bond_return
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -325,9 +326,7 @@ feedback
 ```{webr}
 #| exercise: mix_3_r
 #| setup: true
-portfolio_return <- function(stock_pct, stock_return, bond_return) {
-  stock_pct * stock_return + (1 - stock_pct) * bond_return
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -541,9 +540,7 @@ feedback
 ```{webr}
 #| exercise: rebal_2_r
 #| setup: true
-rebalance_amount <- function(target_pct, total, current_amount) {
-  target_pct * total - current_amount
-}
+library(perfinr)
 ```
 
 ```{webr}

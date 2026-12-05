@@ -4,6 +4,9 @@ engine: knitr
 webr:
   packages:
     - dplyr
+    - perfinr
+  repos:
+    - https://mjfrigaard.r-universe.dev
 pyodide:
   packages:
     - perfinpy
@@ -232,10 +235,8 @@ feedback
 ```{webr}
 #| exercise: target_2_r
 #| setup: true
+library(perfinr)
 library(dplyr)
-emergency_fund_target <- function(monthly_expenses, months = 3) {
-  monthly_expenses * months
-}
 essentials <- data.frame(
   category = c("Housing", "Groceries", "Utilities", "Transportation", "Health", "Minimum debt"),
   amount   = c(1600, 550, 300, 600, 250, 200)
@@ -350,10 +351,8 @@ feedback
 ```{webr}
 #| exercise: target_3_r
 #| setup: true
+library(perfinr)
 library(dplyr)
-emergency_fund_target <- function(monthly_expenses, months = 3) {
-  monthly_expenses * months
-}
 households <- data.frame(
   household  = c("A", "B", "C"),
   essentials = c(2500, 3500, 5000),
@@ -579,10 +578,7 @@ feedback
 ```{webr}
 #| exercise: months_2_r
 #| setup: true
-months_to_ef_goal <- function(target, current_balance, monthly_contribution) {
-  remaining <- max(0, target - current_balance)
-  ceiling(remaining / monthly_contribution)
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -675,10 +671,7 @@ feedback
 ```{webr}
 #| exercise: months_3_r
 #| setup: true
-months_to_ef_goal <- function(target, current_balance, monthly_contribution) {
-  remaining <- max(0, target - current_balance)
-  ceiling(remaining / monthly_contribution)
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -893,10 +886,7 @@ feedback
 ```{webr}
 #| exercise: contrib_2_r
 #| setup: true
-monthly_contribution_needed <- function(target, current_balance, months) {
-  remaining <- max(0, target - current_balance)
-  ceiling(remaining / months)
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -1205,10 +1195,7 @@ feedback
 ```{webr}
 #| exercise: growth_2_r
 #| setup: true
-ef_growth <- function(balance, annual_rate, months) {
-  monthly_rate <- annual_rate / 12
-  balance * (1 + monthly_rate)^months
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -1309,10 +1296,7 @@ feedback
 ```{webr}
 #| exercise: growth_3_r
 #| setup: true
-ef_growth <- function(balance, annual_rate, months) {
-  monthly_rate <- annual_rate / 12
-  balance * (1 + monthly_rate)^months
-}
+library(perfinr)
 ```
 
 ```{webr}

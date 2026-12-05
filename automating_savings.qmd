@@ -4,6 +4,9 @@ engine: knitr
 webr:
   packages:
     - dplyr
+    - perfinr
+  repos:
+    - https://mjfrigaard.r-universe.dev
 pyodide:
   packages:
     - perfinpy
@@ -226,10 +229,8 @@ feedback
 ```{webr}
 #| exercise: pyf_2_r
 #| setup: true
+library(perfinr)
 library(dplyr)
-monthly_savings <- function(gross_monthly_income, savings_rate) {
-  gross_monthly_income * savings_rate
-}
 split <- data.frame(
   destination = c("Emergency fund", "401(k) match", "Sinking funds", "Investing"),
   pct         = c(0.10, 0.05, 0.05, 0.05)
@@ -329,9 +330,7 @@ feedback
 ```{webr}
 #| exercise: pyf_3_r
 #| setup: true
-monthly_savings <- function(gross_monthly_income, savings_rate) {
-  gross_monthly_income * savings_rate
-}
+library(perfinr)
 ```
 
 ```{webr}

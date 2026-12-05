@@ -4,6 +4,9 @@ engine: knitr
 webr:
   packages:
     - dplyr
+    - perfinr
+  repos:
+    - https://mjfrigaard.r-universe.dev
 pyodide:
   packages:
     - perfinpy
@@ -226,9 +229,7 @@ feedback
 ```{webr}
 #| exercise: balance_2_r
 #| setup: true
-hysa_balance <- function(principal, annual_apy, years = 1) {
-  principal * (1 + annual_apy)^years
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -324,10 +325,8 @@ feedback
 ```{webr}
 #| exercise: balance_3_r
 #| setup: true
+library(perfinr)
 library(dplyr)
-hysa_balance <- function(principal, annual_apy, years = 1) {
-  principal * (1 + annual_apy)^years
-}
 banks <- data.frame(
   bank = c("Regular bank", "Ally", "Discover", "Amex"),
   apy  = c(0.0001, 0.042, 0.0435, 0.044)

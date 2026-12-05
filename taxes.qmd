@@ -4,6 +4,9 @@ engine: knitr
 webr:
   packages:
     - dplyr
+    - perfinr
+  repos:
+    - https://mjfrigaard.r-universe.dev
 pyodide:
   packages:
     - perfinpy
@@ -274,13 +277,7 @@ feedback
 ```{webr}
 #| exercise: bracket_2_r
 #| setup: true
-income_tax <- function(income, deduction = 16100) {
-  taxable <- max(income - deduction, 0)
-  lower <- c(0, 12400, 50400, 105700, 201775, 256225, 640600)
-  upper <- c(lower[-1], Inf)
-  rate  <- c(0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37)
-  sum(rate * pmax(pmin(taxable, upper) - lower, 0))
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -366,13 +363,7 @@ feedback
 ```{webr}
 #| exercise: bracket_3_r
 #| setup: true
-income_tax <- function(income, deduction = 16100) {
-  taxable <- max(income - deduction, 0)
-  lower <- c(0, 12400, 50400, 105700, 201775, 256225, 640600)
-  upper <- c(lower[-1], Inf)
-  rate  <- c(0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37)
-  sum(rate * pmax(pmin(taxable, upper) - lower, 0))
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -506,13 +497,7 @@ feedback
 ```{webr}
 #| exercise: raise_1_r
 #| setup: true
-income_tax <- function(income, deduction = 16100) {
-  taxable <- max(income - deduction, 0)
-  lower <- c(0, 12400, 50400, 105700, 201775, 256225, 640600)
-  upper <- c(lower[-1], Inf)
-  rate  <- c(0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37)
-  sum(rate * pmax(pmin(taxable, upper) - lower, 0))
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -602,16 +587,7 @@ feedback
 ```{webr}
 #| exercise: raise_2_r
 #| setup: true
-income_tax <- function(income, deduction = 16100) {
-  taxable <- max(income - deduction, 0)
-  lower <- c(0, 12400, 50400, 105700, 201775, 256225, 640600)
-  upper <- c(lower[-1], Inf)
-  rate  <- c(0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37)
-  sum(rate * pmax(pmin(taxable, upper) - lower, 0))
-}
-raise_kept <- function(old_income, raise) {
-  raise - (income_tax(old_income + raise) - income_tax(old_income))
-}
+library(perfinr)
 ```
 
 ```{webr}
@@ -697,16 +673,7 @@ feedback
 ```{webr}
 #| exercise: raise_3_r
 #| setup: true
-income_tax <- function(income, deduction = 16100) {
-  taxable <- max(income - deduction, 0)
-  lower <- c(0, 12400, 50400, 105700, 201775, 256225, 640600)
-  upper <- c(lower[-1], Inf)
-  rate  <- c(0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37)
-  sum(rate * pmax(pmin(taxable, upper) - lower, 0))
-}
-raise_kept <- function(old_income, raise) {
-  raise - (income_tax(old_income + raise) - income_tax(old_income))
-}
+library(perfinr)
 ```
 
 ```{webr}

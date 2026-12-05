@@ -4,6 +4,9 @@ engine: knitr
 webr:
   packages:
     - dplyr
+    - perfinr
+  repos:
+    - https://mjfrigaard.r-universe.dev
 pyodide:
   packages:
     - perfinpy
@@ -327,10 +330,8 @@ feedback
 ```{webr}
 #| exercise: rate_3_r
 #| setup: true
+library(perfinr)
 library(dplyr)
-savings_rate <- function(income, spending) {
-  ((income - spending) / income) * 100
-}
 levels <- data.frame(spending = c(4700, 4250, 3750, 3250, 5200))
 ```
 
