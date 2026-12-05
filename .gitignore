@@ -2,3 +2,4 @@
 _assets/
 **/*.quarto_ipynb
 .Rprofile
+/_site/
