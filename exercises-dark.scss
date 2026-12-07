@@ -1,0 +1,19 @@
+/*-- scss:rules --*/
+// quarto-live exercises (dev site only; not part of the book theme)
+.btn-outline-dark {
+  --bs-btn-color: #{$term-text};
+  --bs-btn-border-color: #{$term-muted};
+  --bs-btn-hover-color: #{$term-bg};
+  --bs-btn-hover-bg: #{$term-amber};
+  --bs-btn-hover-border-color: #{$term-amber};
+  --bs-btn-active-color: #{$term-bg};
+  --bs-btn-active-bg: #{$term-amber};
+  --bs-btn-active-border-color: #{$term-amber};
+}
+
+.alert-success,
+.alert-danger,
+.alert-warning,
+.alert-info {
+  color: $term-bg;
+}

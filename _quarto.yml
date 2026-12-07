@@ -54,7 +54,7 @@ format:
   live-html:
     theme:
       light: [flatly, custom.scss, terminal.scss, light.scss]
-      dark: [darkly, custom.scss, terminal.scss, dark.scss]
+      dark: [darkly, custom.scss, terminal.scss, dark.scss, exercises-dark.scss]
     highlight-style:
       light: arrow
       dark: monokai
